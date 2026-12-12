@@ -1,0 +1,41 @@
+[project]
+name = "lean-anything"
+version = "0.1.0"
+description = "Rewrite Python functions in Lean, piece by piece, checked against the original at every step. Then prove things about the code that runs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Leangineer" }]
+keywords = ["lean", "lean4", "formal verification", "porting", "differential testing"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/saviorand/lean-anything"
+Community = "https://leangineer.com"
+
+[project.scripts]
+lean-anything = "lean_anything.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lean_anything"]
+exclude = ["**/.lake", "**/lake-manifest.json", "**/__pycache__"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests"]
+exclude = ["**/.lake", "**/lake-manifest.json", "**/__pycache__"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["lean: needs the Lean toolchain (slow)"]

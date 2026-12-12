@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs lean-anything from this checkout without installing it: it needs only Python 3.10 or later.
+# The Claude Code plugin puts this folder on the PATH.
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in /*) self=$link ;; *) self=$(dirname "$self")/$link ;; esac
+done
+root=$(cd "$(dirname "$self")/.." && pwd)
+PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}" exec "${LEAN_ANYTHING_TOOL_PYTHON:-python3}" -m lean_anything "$@"

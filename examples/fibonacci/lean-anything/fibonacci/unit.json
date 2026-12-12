@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "fibonacci",
+  "source": "fibonacci.py",
+  "import_root": ".",
+  "module": "fibonacci",
+  "functions": [
+    {
+      "python": "fib_recursive",
+      "lean": "Port.fib_recursive",
+      "params": [
+        {
+          "name": "n",
+          "lean_name": "n",
+          "type": {
+            "t": "int"
+          }
+        }
+      ],
+      "returns": {
+        "t": "list",
+        "of": {
+          "t": "int"
+        }
+      },
+      "raises": true,
+      "domain": {
+        "n": {
+          "min": -5,
+          "max": 25
+        }
+      }
+    }
+  ],
+  "timeout": 30.0,
+  "compare": {
+    "messages": false
+  }
+}

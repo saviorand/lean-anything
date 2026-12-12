@@ -1,0 +1,18 @@
+{
+  "props": [
+    {
+      "name": "Props.lengthOrError",
+      "function": "fib_recursive"
+    },
+    {
+      "name": "Props.nonNegative",
+      "function": "fib_recursive"
+    }
+  ],
+  "props_sha256": "f8d954b927d0f4dfcc98f3def65ab56e14b3527877dd2ee3a502e004d44cfe23",
+  "props_frozen_at": "2026-12-12T12:22:26+00:00",
+  "reference": {
+    "sha256": "39ba007edb08dec12ede2547598cd19ba9cbf7f3c049fce8a3fe1e185e87eb59",
+    "frozen_at": "2026-12-12T12:22:29+00:00"
+  }
+}

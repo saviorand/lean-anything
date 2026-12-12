@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "escape",
+  "source": "escape.py",
+  "import_root": ".",
+  "module": "escape",
+  "functions": [
+    {
+      "python": "escape",
+      "lean": "Port.escape",
+      "params": [
+        {
+          "name": "s",
+          "lean_name": "s",
+          "type": {
+            "t": "str"
+          }
+        },
+        {
+          "name": "quote",
+          "lean_name": "quote",
+          "type": {
+            "t": "bool"
+          },
+          "default": {
+            "bool": true
+          }
+        }
+      ],
+      "returns": {
+        "t": "str"
+      },
+      "raises": false,
+      "domain": {}
+    }
+  ],
+  "timeout": 10.0,
+  "compare": {
+    "messages": false
+  }
+}

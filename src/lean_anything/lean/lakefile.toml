@@ -1,0 +1,7 @@
+name = "leananything"
+version = "0.1.0"
+defaultTargets = ["LeanAnything"]
+
+[[lean_lib]]
+name = "LeanAnything"
+globs = ["LeanAnything", "LeanAnything.Wire", "LeanAnything.Worker"]

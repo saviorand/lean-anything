@@ -1,0 +1,18 @@
+{
+  "name": "lean-anything",
+  "owner": {
+    "name": "Leangineer"
+  },
+  "metadata": {
+    "description": "Rewrite Python functions in Lean, checked against the original at every step, then prove things about the code that runs"
+  },
+  "plugins": [
+    {
+      "name": "lean-anything",
+      "description": "The lean-anything workflow: analyze, bridge, record, port, diff, props, prove, gate, enable. The plugin carries the tool (bin/lean-anything) with the skill.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/lean-anything"]
+    }
+  ]
+}

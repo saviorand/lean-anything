@@ -1,0 +1,22 @@
+{
+  "tool": "0.1.0",
+  "passed_at": "2026-12-12T12:23:06+00:00",
+  "recording": {
+    "sha256": "65e4b1ad932c575c672324af0b414de4a2b41949658ad36542980c20477cbdb5"
+  },
+  "known_diffs": 0,
+  "props": [
+    {
+      "name": "Props.lengthOrError",
+      "function": "fib_recursive"
+    },
+    {
+      "name": "Props.nonNegative",
+      "function": "fib_recursive"
+    }
+  ],
+  "props_sha256": "f8d954b927d0f4dfcc98f3def65ab56e14b3527877dd2ee3a502e004d44cfe23",
+  "reference_sha256": "39ba007edb08dec12ede2547598cd19ba9cbf7f3c049fce8a3fe1e185e87eb59",
+  "held_out_seed": 2026,
+  "port_sha256": "b73c0143f0e28f821ea7b131b0d1b037bb1a45f81b11a682da5a34aa01b3ab6a"
+}
