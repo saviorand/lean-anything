@@ -1,8 +1,8 @@
 # lean-anything
 
-**Rewrite the functions that have to be right in Lean, from Python, JavaScript, TypeScript, Ruby
-or Go. lean-anything checks the Lean version against the original at every step, then you prove
-things about the code that runs, not about a model of it.**
+**Port the functions that have to be right to Lean, from Python, JavaScript, TypeScript, Ruby or
+Go. lean-anything checks each port against the original, and then you prove things about the code
+that runs, not about a model of it.**
 
 ```
 $ lean-anything gate escape
@@ -27,11 +27,10 @@ gate: PASS [exception messages not compared; held-out seed 1030666847]
   ok    props-frozen: 3 properties, unchanged since frozen
 ```
 
-That is CPython's `html.escape`, ported to Lean ([examples/html_escape](examples/html_escape)).
-The port makes the original's five `str.replace` calls in its order. It gives the same result as
-the original on 472 recorded calls and on 400 calls it never saw. Lean has proved that its output
-never contains `<` or `>`, and with `quote=True` no quotation mark. Python code calls it the same
-way it called the original.
+That's CPython's `html.escape` ported to Lean ([examples/html_escape](examples/html_escape)),
+with the original's five `str.replace` calls in the same order. It matches the original on 472
+recorded calls and on 400 it never saw. Lean has proved that its output never contains `<` or `>`,
+and with `quote=True` no quotation mark. Python code calls it just as it called the original.
 
 ## What you get
 
@@ -111,6 +110,11 @@ In Claude Code:
 The plugin carries the skill and the tool. Then ask, for example, "port `escape` in
 app/textutil.py to Lean with lean-anything, and prove that its output has no angle brackets".
 
+Read the first port next to the original. Agents sometimes drift from a translation toward a
+program that is easier to prove, and the checks can't tell when both give the same answers. Keep
+the first port line for line, and put anything cleverer in a rewrite proved equal to it. The
+[post](https://leangineer.com/blog/lean-anything/) shows an example.
+
 For other agents, point them at [skills/lean-anything/SKILL.md](skills/lean-anything/SKILL.md).
 It holds the loop, the rules that keep the gate meaningful (port the logic, not the recorded
 answers; never edit what lean-anything owns; loosening is your decision), the differences between
@@ -141,12 +145,13 @@ and add the ones proofs need. Every check, and what fails it: [docs/gate.md](doc
 
 A theorem covers the Lean function and nothing else. These are trusted, not proved:
 
-- the conversion of values between Python and Lean (`runtime/wire.py` and `Wire.lean`) and the
-  worker process the port runs in;
-- the Python wrapper in front of the port, which keeps the original's signature;
-- the Lean compiler and runtime, and CPython.
+- the conversion of values between the original's language and Lean (`runtime/wire.py`, the
+  language's driver and `Wire.lean`) and the worker process the port runs in;
+- in Python, the wrapper in front of the port, which keeps the original's signature;
+- the Lean compiler and runtime, and the original language's own (CPython, Node, Ruby or Go).
 
-The `cases` and `python-wrapper` checks run through all of them, so they are tested on every gate.
+The `cases` check runs through all of them, and in Python so does `python-wrapper`, so they are
+tested on every gate.
 
 ## What to port
 
@@ -157,7 +162,9 @@ so their integer code ports without overflow. Go's `int64`, `uint32` and the res
 
 `analyze` and `bridge` tell you up front what stays in Python: code that does I/O or prints,
 generators, async code, `*args`, classes, and values that can't cross to Lean (sets, objects,
-strings with lone surrogates). The supported types are in [docs/units.md](docs/units.md).
+strings with lone surrogates). Go's structs and methods stay in Go for the same reason. Classes and
+structs are next on the [to-do list](#to-do). The supported types are in
+[docs/units.md](docs/units.md).
 
 Calls to an enabled port go to a Lean worker process over a pipe, about 17 µs a call. For speed,
 use rust-anything or mojo-anything instead; speed isn't the point here.
@@ -188,18 +195,34 @@ for all of them. What differs is how values cross:
 
 `enable` switches callers in place only for Python. In the other languages the port stays beside
 the original, and running the gate in CI keeps the two in step, since it fails when the original
-changes. To call the port itself, [Lungo](https://machinefabric.com/lungo/) generates packages for
-Go, TypeScript, Python, Swift, Rust and C from a Lean project. Tried on the Adler-32 port with
-Lungo 1.132.0, the generated Go `Checksum` matched `hash/adler32` on 10,008 random inputs of up to
-1 MB. It took about 7 ns a byte, against 0.35 ns for the same port compiled by Lean and 0.34 ns for
-`hash/adler32`.
+changes.
+
+To call the port itself from another language, [Lungo](https://machinefabric.com/lungo/) generates
+packages for Go, TypeScript, Python, Swift, Rust and C from a Lean project. On the Adler-32 port
+(Lungo 1.132.0), the generated Go `Checksum` matched `hash/adler32` on 10,008 random inputs of up
+to 1 MB, at about 7 ns a byte. The same port compiled by Lean takes 0.35 ns a byte, and
+`hash/adler32` takes 0.34 ns.
+
 [docs/new-language.md](docs/new-language.md) describes how a language plugs in.
 
 ## Status
 
 Version 0.1.0: the whole loop works on Python, JavaScript, TypeScript, Ruby and Go, with the
-gate, the selftest and the five examples above. Planned: calling the port in-process through [Nerodia](https://github.com/leanprover/nerodia)
-instead of a worker process, classes as Lean structures, and more examples from real libraries.
+gate, the selftest and the five examples above.
+
+## To do
+
+- **Objects as Lean structures:** dataclasses, TypeScript object types and Go structs as values,
+  and their methods as functions of `self`. Objects are built by calling the original's
+  constructor, so the generated inputs are ones it allows.
+- **Methods that change their object**, ported as functions that return the new object, with the
+  object recorded before and after each call. Objects reachable from two places at once are
+  refused.
+- **Stateful objects:** a unit that is a sequence of calls on one object, ported as a Lean state
+  machine, so that a property can be an invariant that holds after every call.
+- **In-process calls** through [Nerodia](https://github.com/leanprover/nerodia), instead of a
+  worker process.
+- More examples from real libraries.
 
 ## Development
 
