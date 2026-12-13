@@ -1,7 +1,8 @@
-"""A unit: some functions of one Python module, ported to Lean, and everything lean-anything
+"""A unit: some functions of one source file (Python, JavaScript, TypeScript or Ruby), ported to Lean, and everything lean-anything
 keeps about them in `lean-anything/<unit>/` of the user's project:
 
-    unit.json          what is ported: the source, the functions, their types and input domains
+    unit.json          what is ported: the language, the source, the functions, their types and
+                       input domains
     recording.jsonl    what the original did on every recorded call (written by `record`)
     known-diffs.jsonl  inputs where the port is meant to differ from the original, with reasons
     frozen.json        the frozen properties and reference (written by `props` and `freeze`)
@@ -79,6 +80,11 @@ class Unit:
     @property
     def name(self) -> str:
         return self.data["name"]
+
+    @property
+    def language(self):
+        from .languages import by_name
+        return by_name(self.data.get("language"))
 
     @property
     def project(self) -> Path:
@@ -166,16 +172,16 @@ class Unit:
     # Processes -------------------------------------------------------------
     def driver(self, *, python: str | None = None, with_port: bool = False) -> procs.JsonProcess:
         """A fresh process running the original."""
-        argv = [python or python_for_originals(), "-I", str(RUNTIME_DIR / "driver.py"),
-                "--root", str(self.import_root), "--module", self.module]
-        if with_port:
-            argv += ["--unit", str(self.path)]
+        argv = self.language.driver_argv(self, with_port=with_port)
+        if python:
+            argv[0] = python
         p = procs.JsonProcess(argv, cwd=str(self.project), name="the original", timeout=self.timeout, ready=True)
         p.start()
         if p.greeting is None or "import_error" in p.greeting:
             detail = (p.greeting or {}).get("import_error") or p.stderr_tail()
             p.kill()
-            raise UnitError(f"cannot import {self.module} from {self.import_root}: {detail}")
+            raise UnitError(f"cannot load {self.module} from {self.import_root} "
+                            f"({self.language.label}): {detail}")
         return p
 
     def worker(self) -> procs.JsonProcess:

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "checksum",
+  "language": "go",
+  "source": "adler32.go",
+  "import_root": ".",
+  "module": "example.com/adler32",
+  "functions": [
+    {
+      "python": "Checksum",
+      "lean": "Port.Checksum",
+      "params": [
+        {
+          "name": "data",
+          "lean_name": "data",
+          "type": {
+            "t": "bytes"
+          }
+        }
+      ],
+      "returns": {
+        "bits": 32,
+        "signed": false,
+        "t": "int"
+      },
+      "raises": false,
+      "domain": {
+        "data": {
+          "max_len": 12000
+        }
+      }
+    }
+  ],
+  "timeout": 10.0,
+  "compare": {
+    "messages": true
+  }
+}

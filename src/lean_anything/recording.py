@@ -11,6 +11,12 @@ from pathlib import Path
 from .runtime import wire
 
 
+def runtime_label(d: dict) -> str:
+    """What ran the original, from a recording header or a driver's hello: "Python 3.12.1",
+    "Node 22.18.0", "Ruby 3.3.5". Recordings made before other languages have only "python"."""
+    return d.get("runtime") or f"Python {d.get('python')}"
+
+
 def dumps(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 

@@ -38,6 +38,11 @@ structure PyExc where
   message : String := ""
   deriving Repr, BEq, Inhabited
 
+/-- The same for an original in another language: the class of a JavaScript or Ruby exception
+(`RangeError`, `ArgumentError`), or a Go error's kind (`error`, `panic`, or the error's own type),
+and its message. -/
+abbrev Exc := PyExc
+
 /-- What a call did: returned a value or raised. -/
 inductive Outcome where
   | ok (v : Value)
@@ -173,6 +178,36 @@ instance : ToWire Nat := ⟨fun n => .int n⟩
 instance : FromWire Nat := ⟨fun
   | .int i => if i ≥ 0 then pure i.toNat else throw s!"negative int {i} for Nat"
   | v => expected "int" v⟩
+
+/-- An integer the wire carries, if it fits in `lo ≤ i ≤ hi`: fixed-width integers refuse the rest. -/
+def inRange (what : String) (lo hi : Int) (i : Int) : Except String Int :=
+  if lo ≤ i ∧ i ≤ hi then pure i else throw s!"{i} does not fit in {what}"
+
+instance : ToWire Int8 := ⟨fun x => .int x.toInt⟩
+instance : FromWire Int8 := ⟨fun
+  | .int i => Int8.ofInt <$> inRange "Int8" (-2^7) (2^7 - 1) i | v => expected "int" v⟩
+instance : ToWire Int16 := ⟨fun x => .int x.toInt⟩
+instance : FromWire Int16 := ⟨fun
+  | .int i => Int16.ofInt <$> inRange "Int16" (-2^15) (2^15 - 1) i | v => expected "int" v⟩
+instance : ToWire Int32 := ⟨fun x => .int x.toInt⟩
+instance : FromWire Int32 := ⟨fun
+  | .int i => Int32.ofInt <$> inRange "Int32" (-2^31) (2^31 - 1) i | v => expected "int" v⟩
+instance : ToWire Int64 := ⟨fun x => .int x.toInt⟩
+instance : FromWire Int64 := ⟨fun
+  | .int i => Int64.ofInt <$> inRange "Int64" (-2^63) (2^63 - 1) i | v => expected "int" v⟩
+
+instance : ToWire UInt8 := ⟨fun x => .int x.toNat⟩
+instance : FromWire UInt8 := ⟨fun
+  | .int i => (UInt8.ofNat ·.toNat) <$> inRange "UInt8" 0 (2^8 - 1) i | v => expected "int" v⟩
+instance : ToWire UInt16 := ⟨fun x => .int x.toNat⟩
+instance : FromWire UInt16 := ⟨fun
+  | .int i => (UInt16.ofNat ·.toNat) <$> inRange "UInt16" 0 (2^16 - 1) i | v => expected "int" v⟩
+instance : ToWire UInt32 := ⟨fun x => .int x.toNat⟩
+instance : FromWire UInt32 := ⟨fun
+  | .int i => (UInt32.ofNat ·.toNat) <$> inRange "UInt32" 0 (2^32 - 1) i | v => expected "int" v⟩
+instance : ToWire UInt64 := ⟨fun x => .int x.toNat⟩
+instance : FromWire UInt64 := ⟨fun
+  | .int i => (UInt64.ofNat ·.toNat) <$> inRange "UInt64" 0 (2^64 - 1) i | v => expected "int" v⟩
 
 instance : ToWire Bool := ⟨.bool⟩
 instance : FromWire Bool := ⟨fun | .bool b => pure b | v => expected "bool" v⟩

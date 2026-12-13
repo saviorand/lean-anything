@@ -6,7 +6,8 @@ A unit is a folder under `lean-anything/` in your project, made by `bridge`:
 lean-anything/
   .lib/                  a copy of the LeanAnything library (not committed)
   escape/
-    unit.json            what is ported: the source, the functions, their types and input domains
+    unit.json            what is ported: the language, the source, the functions, their types and
+                         input domains
     recording.jsonl      what the original did on each call
     known-diffs.jsonl    inputs where the port is meant to differ, with reasons (optional)
     frozen.json          the frozen properties and reference, with hashes
@@ -38,6 +39,26 @@ lakefile and worker, the copy of the library and the runtime that `enable` copie
 | `tuple[A, B, C]` | `A × B × C` | array |
 | `dict[K, V]` | `PyDict K V` (a list of pairs, in insertion order) | array of pairs |
 | `T \| None`, `Optional[T]` | `Option T` | `null` or the value |
+| `int8` ... `int64`, `uint8` ... `uint64` | `Int8` ... `Int64`, `UInt8` ... `UInt64` | decimal string, in range |
+
+The fixed-width integers are for Go, which `bridge` reads them from, and for `--types` in any
+language. Generated inputs stay in their range and always include its two ends, and a value out of
+range is refused when it reaches the port. Lean's fixed-width arithmetic wraps around as Go's
+does.
+
+The other languages use the same type expressions, written the same way in `--types`:
+
+- **JavaScript and TypeScript**: `bridge` reads TypeScript annotations: `string` is `str`,
+  `boolean` is `bool`, `number` is `float`, `bigint` is `int`, `T[]` is a list, `[A, B]` a tuple,
+  `Record<string, V>` and `Map<K, V>` a dict, `Uint8Array` bytes, and `T | null`, `T | undefined`
+  or `x?: T` an optional. A plain `.js` file needs `--types`. An `int` that is not a `bigint` is a
+  number holding an integer, so its inputs stay within ±(2^53 − 1).
+- **Ruby**: always `--types`. A function name may be `Module.method`.
+- **Go**: the driver reads the types from the function itself; `--types` is not needed.
+
+A port of another language throws `Exc`, the same structure as `PyExc` under a neutral name:
+`throw { type := "RangeError", message := "..." }`. Go errors are `error` for `errors.New` and
+`fmt.Errorf`, or the error's own type (`strconv.NumError`), and a panic is `panic`.
 
 A function whose own code has a `raise` or an `assert` gets the stub type `Except PyExc T`. When
 the original raises only from something it calls (`int("x")`, a dict lookup), `record` notices the
@@ -45,9 +66,10 @@ exceptions and tells you to change the type in Port.lean. `PyExc` holds the exce
 same class: `throw { type := "ValueError", message := "n is negative" }`. Builtin exceptions go by
 their bare name; others by `module.QualName`.
 
-Not supported yet: classes and dataclasses, `set`, `*args` and `**kwargs`, `tuple[T, ...]`, a tuple
-nested as a non-last element of another tuple, and strings with lone surrogates (a Lean `String`
-cannot hold them).
+Not supported yet: classes and dataclasses (and Go structs and methods), `set`, `*args` and
+`**kwargs` (and their equivalents: rest parameters, variadic Go functions, keyword arguments),
+`tuple[T, ...]`, a tuple nested as a non-last element of another tuple, `float32`, and strings with
+lone surrogates or that are not UTF-8 (a Lean `String` cannot hold them).
 
 ## What `record` refuses
 

@@ -117,8 +117,8 @@ class Gate:
         try:
             hello = driver.request({"op": "hello"})
             stale = []
-            if header.get("python") != hello["python"]:
-                stale.append(f"recorded with Python {header.get('python')}, now {hello['python']}")
+            if recording.runtime_label(header) != recording.runtime_label(hello):
+                stale.append(f"recorded with {recording.runtime_label(header)}, now {recording.runtime_label(hello)}")
             if header.get("source_files") != hello["files"]:
                 changed = sorted(set(header.get("source_files", {}).items()) ^ set(hello["files"].items()))
                 stale.append("the original's source changed since it was recorded: "
@@ -128,7 +128,7 @@ class Gate:
             if not cases:
                 stale.append("it has no cases")
             self.add("recording", not stale, stale[0] if stale else
-                     f"{len(cases)} cases from Python {hello['python']}, sources unchanged",
+                     f"{len(cases)} cases from {recording.runtime_label(hello)}, sources unchanged",
                      stale[1:], fix="" if not stale else "record again: `lean-anything record`")
 
             # Baseline -----------------------------------------------------------
@@ -150,7 +150,8 @@ class Gate:
             r = leanbuild.build_all(u, props, equivs)
             if not r.ok:
                 self.add("build", False, "the port does not build", r.errors(25).splitlines())
-                self.skip("cases", "held-out-fresh", "held-out-near", "python-wrapper", "stubs", "io",
+                self.skip("cases", "held-out-fresh", "held-out-near",
+                          *(["python-wrapper"] if u.language.enable else []), "stubs", "io",
                           "kernel-replay", "props-proved", "rewrite-proved", "runs-proved-code")
                 self.check_text(cases, props, frozen, has_ref)
                 return self.finish()
@@ -188,7 +189,8 @@ class Gate:
         finally:
             driver.close()
 
-        self.check_wrapper(cases)
+        if u.language.enable:
+            self.check_wrapper(cases)
         try:
             audit = leanbuild.run_audit(u)
         except RuntimeError as e:

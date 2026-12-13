@@ -22,6 +22,17 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # The drivers of the other languages are tested when their runtime is installed.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - uses: ruby/setup-ruby@v1.349.0
+        with:
+          ruby-version: "4.0"
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+          cache: false
       - name: Tests
         run: uv run --python ${{ matrix.python }} pytest -q
       - name: Selftest
@@ -41,9 +52,23 @@ jobs:
         run: |
           uv python install 3.15.2
           echo "LEAN_ANYTHING_PYTHON=$(uv python find 3.15.2)" >> "$GITHUB_ENV"
+      # Likewise for the other languages: the versions their examples were recorded with.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.13.1"
+      - uses: ruby/setup-ruby@v1.349.0
+        with:
+          ruby-version: "4.0.10"
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.5"
+          cache: false
       - name: Gate the examples
         run: |
           (cd examples/html_escape && uv run lean-anything gate escape --no-baseline-update)
           (cd examples/fibonacci && uv run lean-anything gate fibonacci --no-baseline-update)
+          (cd examples/escape_string_regexp && uv run lean-anything gate escape --no-baseline-update)
+          (cd examples/shellwords && uv run lean-anything gate shellescape --no-baseline-update)
+          (cd examples/adler32 && uv run lean-anything gate checksum --no-baseline-update)
       - name: Bin script runs without an install
         run: bin/lean-anything --version

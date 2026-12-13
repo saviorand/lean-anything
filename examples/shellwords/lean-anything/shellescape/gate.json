@@ -1,0 +1,22 @@
+{
+  "tool": "0.1.0",
+  "passed_at": "2026-12-13T09:02:34+00:00",
+  "recording": {
+    "sha256": "0515907fc388a929de8f9326bee2dd94491a8084d72381f6f9c738c5ec3a1bd8"
+  },
+  "known_diffs": 0,
+  "props": [
+    {
+      "name": "Props.raisesOnNul",
+      "function": "Shellwords.shellescape"
+    },
+    {
+      "name": "Props.neverEmpty",
+      "function": "Shellwords.shellescape"
+    }
+  ],
+  "props_sha256": "573581d0791c6cf574c1176a9f67573e76c00880fcc96f0e593e21204bf86642",
+  "reference_sha256": null,
+  "held_out_seed": 2026,
+  "port_sha256": "832bb78d14d71c638343d4bd4dac5fc6f6370172ad50ca6eb988e6dd8ad55d33"
+}

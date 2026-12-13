@@ -10,19 +10,19 @@ from . import __version__
 from .unit import UnitError, find_unit
 
 USAGE = """\
-lean-anything: rewrite Python functions in Lean, checked against the original at every step,
-then prove things about the code that runs.
+lean-anything: rewrite functions from Python, JavaScript, TypeScript or Ruby in Lean, checked
+against the original at every step, then prove things about the code that runs.
 
-  analyze FILE              what can be ported today, and what stays in Python
+  analyze FILE              what can be ported today, and what stays in Python (Python files)
   bridge FILE FN...         set up a unit: unit.json and a Lean package with stubs
   record UNIT               run the original and save what each call does
   diff UNIT                 replay every recorded case against the port
   props UNIT FN:PROP...     check properties against the original, then freeze them
   freeze UNIT               freeze the passing port as the reference for later rewrites
   gate UNIT                 the definition of done
-  enable UNIT / disable UNIT  switch callers to the port, or back
+  enable UNIT / disable UNIT  switch callers to the port, or back (Python units)
   selftest                  plant wrong ports and check that the gate refuses each
-  doctor                    check that Lean and Python are set up
+  doctor                    check that Lean and the languages' runtimes are set up
 
 UNIT is a folder under lean-anything/ (its name, or its path). Run from your project's folder.
 """
@@ -47,7 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("functions", nargs="+")
     p.add_argument("--name", help="the unit's name (default: the first function's)")
     p.add_argument("--types", action="append", metavar="SIGNATURE",
-                   help='types for a function without annotations: "f(a: int, b: str) -> bool"')
+                   help='types for a function without annotations: "f(a: int, b: str) -> bool" '
+                        '(also int64, uint8, ... for fixed-width integers)')
     p.add_argument("--force", action="store_true", help="set up an existing unit again (keeps Port.lean)")
     p.add_argument("--no-build", action="store_true")
 
@@ -94,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--keep", action="store_true", help="keep the scratch project")
     p.add_argument("--only", action="append", help="run only rows whose name contains this")
 
-    sub.add_parser("doctor", help="check that Lean and Python are set up")
+    sub.add_parser("doctor", help="check that Lean and the languages' runtimes are set up")
 
     a = ap.parse_args(argv)
     if a.cmd is None:
@@ -117,6 +118,9 @@ def main(argv: list[str] | None = None) -> int:
 def dispatch(a, test_cmd) -> int:
     if a.cmd == "analyze":
         from .analyze import cmd_analyze
+        if not a.file.endswith(".py"):
+            print("analyze: reads Python files only. For other languages, start with bridge")
+            return 1
         return cmd_analyze(a.file)
     if a.cmd == "bridge":
         from .bridge import cmd_bridge
@@ -150,6 +154,10 @@ def dispatch(a, test_cmd) -> int:
                                       props_changed=a.props_changed, reference_changed=a.reference_changed,
                                       accept_known_diffs=a.accept_known_diffs,
                                       update_baseline=not a.no_baseline_update, as_json=a.json))
+    if a.cmd in ("enable", "disable") and not unit.language.enable:
+        print(f"{a.cmd}: switches callers in place for Python units only. A {unit.language.label} caller "
+              "calls the port through bindings generated from the Lean package (see docs/new-language.md)")
+        return 1
     if a.cmd == "enable":
         from .enable import cmd_enable
         return cmd_enable(unit, force=a.force)

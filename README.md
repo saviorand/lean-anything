@@ -1,12 +1,12 @@
 # lean-anything
 
-**Rewrite the Python functions that have to be right in Lean. lean-anything checks the Lean
-version against the original at every step, then you prove things about the code that runs, not
-about a model of it.**
+**Rewrite the functions that have to be right in Lean, from Python, JavaScript, TypeScript, Ruby
+or Go. lean-anything checks the Lean version against the original at every step, then you prove
+things about the code that runs, not about a model of it.**
 
 ```
 $ lean-anything gate escape
-gate: PASS [exception messages not compared; held-out seed 794721717]
+gate: PASS [exception messages not compared; held-out seed 1030666847]
 
   ok    recording: 472 cases from Python 3.15.2, sources unchanged
   ok    baseline: nothing loosened since the last pass
@@ -28,25 +28,10 @@ gate: PASS [exception messages not compared; held-out seed 794721717]
 ```
 
 That is CPython's `html.escape`, ported to Lean ([examples/html_escape](examples/html_escape)).
-The port gives the same result as the original on 472 recorded calls and on 400 calls it never
-saw, and Lean has proved, for every string, that its output contains no `<` or `>`, and with
-`quote=True` no quotation mark. Python code calls it the same way it called the original.
-
-## Why Lean
-
-Tools like [rust-anything](https://github.com/erkamyaman/rust-anything) check a port by running
-it. Its README says so: "Not a proof. Rust Anything checks that a port matches the original
-program on the cases it ran." A theorem in Lean holds for every input, and Lean checks the proof
-step by step, so it doesn't matter that an agent wrote it.
-
-Usually such theorems are about a model written next to the code, and the model can drift from the
-code. [Diffo](https://github.com/pae-labs/Diffo) ran Lean models against the programs they
-describe and found 138 errors in the models of 19 projects (as of 2026-12-08). In one, Julia
-computes `log2(5.0e-324)` as -1074 and the model returns -1023, though a proved theorem says
-`log2(2^k) = k`. The theorem was about a second definition of `log2`, not the one the model uses.
-
-With lean-anything the Lean is the code that runs, and the gate checks that each theorem is about
-that code.
+The port makes the original's five `str.replace` calls in its order. It gives the same result as
+the original on 472 recorded calls and on 400 calls it never saw. Lean has proved that its output
+never contains `<` or `>`, and with `quote=True` no quotation mark. Python code calls it the same
+way it called the original.
 
 ## What you get
 
@@ -67,12 +52,16 @@ version, which has the properties you wrote.
 
 | Code | Recorded | Held out | Proved | Gate |
 | --- | ---: | ---: | --- | ---: |
-| [`html.escape`](examples/html_escape), from CPython | 472/472 | 400/400 | no `<` or `>` in the output; with `quote`, no `"` or `'`; never shorter than the input | 9 s |
-| [`fib_recursive`](examples/fibonacci), from [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python) | 31/31 (every n from -5 to 25) | the recording covers the domain | a linear-time rewrite equals the original's doubly recursive definition for every n; n + 1 numbers for n ≥ 0, `ValueError` below; no negative number | 12 s |
+| [`html.escape`](examples/html_escape), from CPython | 472/472 | 400/400 | no `<` or `>` in the output; with `quote`, no `"` or `'`; never shorter than the input | 3–7 s |
+| [`fib_recursive`](examples/fibonacci), from [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python) | 31/31 (every n from -5 to 25) | the recording covers the domain | a linear-time rewrite equals the original's doubly recursive definition for every n; n + 1 numbers for n ≥ 0, `ValueError` below; no negative number | 3–5 s |
+| [`escapeStringRegexp`](examples/escape_string_regexp), JavaScript, from [escape-string-regexp](https://github.com/sindresorhus/escape-string-regexp) | 277/277 | 400/400 | no `-` left in the output; text without special characters comes back unchanged | 3–4 s |
+| [`Shellwords.shellescape`](examples/shellwords), Ruby, from [ruby/shellwords](https://github.com/ruby/shellwords) | 277/277 (22 raise `ArgumentError`) | 400/400 | raises exactly when the text has a NUL character; the result is never empty | 3–5 s |
+| [`Checksum`](examples/adler32), Go, Adler-32 from Go's `hash/adler32` | 104/104 (inputs up to 12,000 bytes) | 304/304 | a loop over the byte array equals the first, list-based port for every input; both 16-bit halves of the `uint32` checksum are below 65521; no data gives 1 | 6–10 s |
 | `selftest`: 15 planted wrong ports | | | each refused by the check meant to refuse it | 2 min |
 
-Neither port found a bug: both originals are small and well tested. They show the whole loop on
-code someone else wrote. Times are on a laptop and include building the Lean code.
+None of the ports found a bug: the originals are small and well tested. They show the whole loop
+on code someone else wrote. Gate times are on an M1 MacBook Pro, from runs with and without a
+rebuild of the port.
 
 ## Quick start
 
@@ -103,6 +92,9 @@ lean-anything disable escape                    # and back
 
 `record --from-tests -- -m pytest -q tests` also records the calls your own tests make. Functions
 without type annotations take `--types "escape(s: str, quote: bool) -> str"`.
+
+The same commands work on JavaScript, TypeScript, Ruby and Go files, except `analyze`, `enable`,
+`disable` and `record --from-tests`, which are for Python. See [Languages](#languages).
 
 ## With a coding agent
 
@@ -159,8 +151,9 @@ The `cases` and `python-wrapper` checks run through all of them, so they are tes
 ## What to port
 
 Good candidates are the parts the rest of an app depends on: parsing, validation, encoding, money,
-permissions, state transitions. Python's `int` and Lean's `Int` are both unbounded, so integer code
-ports without overflow.
+permissions, state transitions. Python's and Ruby's integers and Lean's `Int` are all unbounded,
+so their integer code ports without overflow. Go's `int64`, `uint32` and the rest become Lean's
+`Int64`, `UInt32` and so on, which wrap around exactly as Go's do.
 
 `analyze` and `bridge` tell you up front what stays in Python: code that does I/O or prints,
 generators, async code, `*args`, classes, and values that can't cross to Lean (sets, objects,
@@ -171,21 +164,41 @@ use rust-anything or mojo-anything instead; speed isn't the point here.
 
 ## Languages
 
-| Language | Status |
-| --- | --- |
-| Python | works |
-| Others | not yet |
+| Language | Runs on | Types come from | Python-only extras it lacks |
+| --- | --- | --- | --- |
+| Python | Python 3.10 or later | annotations, or `--types` | none |
+| JavaScript, TypeScript | Node 22.18 or later, which runs TypeScript itself | TypeScript annotations, or `--types` | `analyze`, `enable`, `--from-tests` |
+| Ruby | Ruby 2.6 or later | `--types` | `analyze`, `enable`, `--from-tests` |
+| Go | Go 1.22 or later | the code | `analyze`, `enable`, `--from-tests` |
 
-lean-anything has two layers. The values on the wire, the worker the port compiles to, the
-recording, the proof audit and the gate's checks don't depend on the source language. A language
-adds a driver that runs the original and answers JSON lines, a type mapping, an analysis and a way
-to switch callers over. [docs/new-language.md](docs/new-language.md) describes both layers. Open
-an issue if you want to add one.
+The recording, the held-out inputs, the Lean side, the proofs and every gate check are the same
+for all of them. What differs is how values cross:
+
+- **JavaScript** has one number type. A `number` is a Lean `Float` unless `--types` says it only
+  holds integers (`int`), and then generated inputs stay within ±(2^53 − 1), where a number is
+  exact. A `bigint` is an `Int`. An exception's type is its class name (`RangeError`), and an
+  `async` function is awaited.
+- **Ruby** functions are top-level methods or methods of a module or class (`Shellwords.escape`).
+  A binary (`ASCII-8BIT`) string travels as bytes, any other string as text.
+- **Go** functions keep their exact types: `int` is `Int64`, `uint8` is `UInt8`, `[]byte` is a
+  `ByteArray`. A last result of type `error` is how a function fails, a panic is an exception of
+  type `panic`, and Go units compare error messages, since Go code tells errors apart by them. Map
+  keys travel sorted, because Go's map order is random. lean-anything builds a small driver
+  program inside the module, behind a build tag that keeps it out of `go build ./...`.
+
+`enable` switches callers in place only for Python. In the other languages the port stays beside
+the original, and running the gate in CI keeps the two in step, since it fails when the original
+changes. To call the port itself, [Lungo](https://machinefabric.com/lungo/) generates packages for
+Go, TypeScript, Python, Swift, Rust and C from a Lean project. Tried on the Adler-32 port with
+Lungo 1.132.0, the generated Go `Checksum` matched `hash/adler32` on 10,008 random inputs of up to
+1 MB. It took about 7 ns a byte, against 0.35 ns for the same port compiled by Lean and 0.34 ns for
+`hash/adler32`.
+[docs/new-language.md](docs/new-language.md) describes how a language plugs in.
 
 ## Status
 
-Version 0.1.0: the whole loop works on Python, with the gate, the selftest and the two examples
-above. Planned: calling the port in-process through [Nerodia](https://github.com/leanprover/nerodia)
+Version 0.1.0: the whole loop works on Python, JavaScript, TypeScript, Ruby and Go, with the
+gate, the selftest and the five examples above. Planned: calling the port in-process through [Nerodia](https://github.com/leanprover/nerodia)
 instead of a worker process, classes as Lean structures, and more examples from real libraries.
 
 ## Development
@@ -195,7 +208,8 @@ uv run pytest                    # unit tests, and one Lean test when elan is in
 uv run lean-anything selftest    # the planted wrong ports
 ```
 
-CI runs both on Linux and macOS with Python 3.10 and 3.13, and runs the gate on both examples.
+CI runs both on Linux and macOS with Python 3.10 and 3.13, with Node, Ruby and Go installed so
+their drivers are tested too, and runs the gate on all five examples.
 
 ## Credits
 
@@ -212,8 +226,9 @@ CI runs both on Linux and macOS with Python 3.10 and 3.13, and runs the gate on 
   [lean.py](https://github.com/BasisResearch/lean.py) (bindings between Lean and Python): other
   ways to use the two together. Nerodia is the planned way to call a port in-process.
 
-The examples include code from CPython (PSF License) and TheAlgorithms/Python (MIT); each file
-says so at the top.
+The examples include code from CPython (PSF License), TheAlgorithms/Python (MIT),
+escape-string-regexp by Sindre Sorhus (MIT), ruby/shellwords (Ruby license or BSD-2-Clause) and
+Go (BSD-3-Clause); each file says so at the top.
 
 Not to be confused with [huaiwen/LEAN-Anything](https://github.com/huaiwen/LEAN-Anything), which
 turns rule documents into Lean specifications.

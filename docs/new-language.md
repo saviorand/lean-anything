@@ -1,7 +1,7 @@
 # Adding a language
 
-lean-anything ports Python today. It is built in two layers so that a second source language
-needs a driver and a few adapters, not a second tool.
+lean-anything ports Python, JavaScript, TypeScript, Ruby and Go. It is built in two layers, so a
+language needs a driver and a small adapter, not a second tool.
 
 ## What every language shares
 
@@ -40,39 +40,38 @@ needs a driver and a few adapters, not a second tool.
 
 ## What a language provides
 
+Each language is a class in `src/lean_anything/languages.py` and a driver in
+`src/lean_anything/runtime/`:
+
 1. **A driver**: a program in that language that loads the original and answers JSON lines on its
    standard input and output. It first prints `{"ready": true}` (or `{"import_error": "..."}`),
    then:
 
    ```
-   {"op": "hello"}                 -> {"python": "<version>", "files": {path: sha256}}
-   {"op": "signature", "fn": "f"}  -> {"params": [{"name", "type", "default"?}], "returns": type}
+   {"op": "hello"}                 -> {"runtime": "Node 22.18.0", "files": {path: sha256}}
+   {"op": "signature", "fn": "f"}  -> {"params": [{"name", "kind", "type"}], "returns": type, "raises"?}
    {"op": "call", "fn": "f", "args": [...]}
      -> {"ok": v} | {"raise": {"type": t, "message": m}} | {"unencodable": why}
         plus "stdout" when the call printed and "mutated": true when it changed an argument
    ```
 
-   It must keep the original's own output off the protocol stream (the Python driver moves file
-   descriptor 1 to stderr and writes the protocol to a copy of it).
+   It keeps the original's own output off the protocol stream, and reads the unit's declared types
+   from unit.json when the values alone don't say (a JavaScript number is an int or a float; a Ruby
+   array is a list or a tuple). `driver.py`, `driver.mjs`, `driver.rb` and `go/driver.go` are the
+   four there are. The Go one is built for each unit with a generated file that lists its functions,
+   since Go cannot look a function up by name.
 
-2. **A type mapping**: from the language's types to the type expressions in `pytypes.py`
-   (`{"t": "int"}`, `{"t": "list", "of": ...}`, ...). Those already map to Lean types and have
-   input generators.
+2. **The adapter** (`Language` in `languages.py`): which file extensions it reads, the command
+   that runs the driver, where a function's types come from when the driver cannot see them
+   (TypeScript annotations), whether a function raises, how a function name becomes a Lean name,
+   and the exception type and an example exception for the stub.
 
-3. **The analysis**: what can be ported and what stays (`analyze.py` does it for Python with the
-   `ast` module).
+3. **Optional extras**, which only Python has so far: `analyze` (what can be ported, read with
+   Python's `ast`), `record --from-tests` (Python's profiler watches the test suite), and `enable`
+   (the source file wraps each function so callers reach the port). A language without them still
+   gets everything else.
 
-4. **The switch**: how callers reach the port once it passes. For Python, `enable` adds a block to
-   the source file that wraps each function and talks to the worker. A language whose programs can
-   start a process and write JSON can do the same.
+The recording header keeps the driver's `runtime` string, and the gate refuses a recording made on
+another version, so CI must run the version that made the examples' recordings.
 
-5. **Exception names**: how the language names an error, so that `PyExc.type` round-trips.
-
-## What would change in lean-anything
-
-The Python parts are not yet behind an interface: `unit.py` starts the Python driver, `bridge.py`
-and `analyze.py` read Python source, `record --from-tests` hooks Python's profiler, and `enable`
-writes Python. A second language means a `language` field in unit.json and a small adapter for
-each of these. The checks, the Lean library and the recording stay as they are.
-
-If you want to add one, open an issue first, with the language and a library you would port.
+To add a language, open an issue first, with the language and a library you would port.

@@ -1,0 +1,18 @@
+{
+  "props": [
+    {
+      "name": "Props.halvesBelowMod",
+      "function": "Checksum"
+    },
+    {
+      "name": "Props.emptyIsOne",
+      "function": "Checksum"
+    }
+  ],
+  "props_sha256": "6c67eb07ccbc0520c96abe9ee427548f851811ee979c0c8eecf0b9e6dbe6d84e",
+  "props_frozen_at": "2026-12-13T09:00:30+00:00",
+  "reference": {
+    "sha256": "5ac4cc9fd4440d988d3592e5c3f17e300ad444c253f131616b30f60d77487bd0",
+    "frozen_at": "2026-12-13T10:57:48+00:00"
+  }
+}

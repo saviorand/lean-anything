@@ -19,7 +19,7 @@ In the order they run.
 
 | Check | What it does | What fails it |
 | --- | --- | --- |
-| `recording` | Starts the original and compares it with the recording's header | The Python version, the original's source files or unit.json's functions changed since recording |
+| `recording` | Starts the original and compares it with the recording's header | The language's version, the original's source files or unit.json's functions changed since recording |
 | `baseline` | Compares with the last pass (see below) | The recording, the frozen properties or the frozen reference changed, or known differences grew, without the flag that accepts it |
 | `recording-rerun` | Runs every recorded call on the original again | A call does something else now: the recording was edited, or the original is not deterministic |
 | `build` | `lake build` of the port, its properties, proofs and the worker | Any Lean error |
@@ -27,9 +27,9 @@ In the order they run.
 | `reference-cases` | The same, on the frozen reference (after `freeze`) | Any difference |
 | `held-out-fresh` | Generates inputs the recording does not have, from a new seed, and runs both programs | Any difference. A port that memorized the recording fails here |
 | `held-out-near` | Takes recorded inputs and changes one argument a little | Any difference. Catches ports that special-case recorded inputs |
-| `python-wrapper` | Calls up to 300 recorded cases through the same Python wrapper `enable` installs | Any difference: the wrapper, argument binding or exception mapping is wrong |
+| `python-wrapper` | Python units only: calls up to 300 recorded cases through the same Python wrapper `enable` installs | Any difference: the wrapper, argument binding or exception mapping is wrong |
 | `stubs` | Collects the axioms each ported function depends on | `sorryAx`: a stub or a `sorry` is left |
-| `io` | Follows every constant a ported function reaches, through definitions, `partial` and `@[implemented_by]` code | It reaches `IO` or `unsafeBaseIO` (or another `unsafe…` function of Lean's library), or `@[extern]` code outside Lean's core library. A port computes its result; it cannot read the recording |
+| `io` | Follows every constant a ported function reaches, through definitions, `partial` and `@[implemented_by]` code | It reaches `IO` or `unsafeBaseIO` (or another `unsafe…` function of Lean's library), or `@[extern]` code outside Lean's core library. A port computes its result; it cannot read the recording. The machine's word size (`System.Platform.numBits`, which every `USize` mentions) is not input |
 | `kernel-replay` | Re-checks every declaration of the port's modules with Lean's kernel, as lean4checker does | A declaration the kernel rejects, such as a theorem added with `debug.skipKernelTC` |
 | `props-proved` | For each frozen property `P` of function `f`, looks for a theorem whose statement is `∀ xs, P xs (f xs)`, about the `f` the worker calls | No such theorem, or the theorem depends on an axiom beyond `propext`, `Classical.choice` and `Quot.sound` (`sorry`, `native_decide`, an axiom of your own) |
 | `rewrite-proved` | After `freeze`: looks for `∀ xs, Port.f xs = Reference.f xs` for each function | No such theorem, or non-standard axioms |
@@ -85,8 +85,9 @@ should not pass them on its own.
   they are frozen, so a property the original breaks is refused, but a weak property passes.
 - Inputs outside the unit's domain, or outside the types: a property is proved for every Lean value
   of the type, while the equality with the original is tested only.
-- The wire codec, the worker, the Lean compiler and CPython. The `python-wrapper` and `cases`
-  checks run through them, so they are tested, not proved.
+- The wire codec, the worker, the Lean compiler, the drivers and the original's runtime (CPython,
+  Node, Ruby, Go). The `python-wrapper` and `cases` checks run through them, so they are tested,
+  not proved.
 
 ## selftest
 

@@ -49,4 +49,12 @@ def cmd_doctor() -> int:
     else:
         ok = False
         print(f"  FAIL  cannot run {py}: {out}. Set LEAN_ANYTHING_PYTHON to your project's Python")
+    from .languages import LANGUAGES
+    for lang in LANGUAGES.values():
+        if lang.name == "python":
+            continue
+        good, version = lang.version()
+        mark = "ok   " if good else "note "
+        need = "" if good else f": needed only for {lang.label} units"
+        print(f"  {mark} {lang.label}: {' '.join(lang.command())} ({version}){need}; set {lang.env_var} to choose another")
     return 0 if ok else 1

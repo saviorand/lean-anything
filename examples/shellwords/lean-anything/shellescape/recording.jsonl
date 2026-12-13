@@ -1,0 +1,278 @@
+{"header":{"created":"2026-12-13T09:02:28+00:00","dropped":0,"module":"shellwords.rb","runtime":"Ruby 4.0.10","seed":2026,"signature":"fa9127833a53f9aca13cae396a03f65b9670b3ff089b7a5801b12e33d68741dc","source_files":{"shellwords.rb":"c3d4a9ce53f00148b98b60f4079c5a750af2413d2a19a4069a77fd910f36c5e0"},"tool":"0.1.0"}}
+{"args":[{"str":""}],"fn":"Shellwords.shellescape","from":"edge","id":"Shellwords.shellescape/0001","outcome":{"ok":{"str":"''"}}}
+{"args":[{"str":"a"}],"fn":"Shellwords.shellescape","from":"edge","id":"Shellwords.shellescape/0002","outcome":{"ok":{"str":"a"}}}
+{"args":[{"str":" "}],"fn":"Shellwords.shellescape","from":"edge","id":"Shellwords.shellescape/0003","outcome":{"ok":{"str":"\\ "}}}
+{"args":[{"str":"abc"}],"fn":"Shellwords.shellescape","from":"edge","id":"Shellwords.shellescape/0004","outcome":{"ok":{"str":"abc"}}}
+{"args":[{"str":"<&>\"'"}],"fn":"Shellwords.shellescape","from":"edge","id":"Shellwords.shellescape/0005","outcome":{"ok":{"str":"\\<\\&\\>\\\"\\'"}}}
+{"args":[{"str":"é😀"}],"fn":"Shellwords.shellescape","from":"edge","id":"Shellwords.shellescape/0006","outcome":{"ok":{"str":"\\é\\😀"}}}
+{"args":[{"str":"á"}],"fn":"Shellwords.shellescape","from":"edge","id":"Shellwords.shellescape/0007","outcome":{"ok":{"str":"a\\́"}}}
+{"args":[{"str":"\u0000"}],"fn":"Shellwords.shellescape","from":"edge","id":"Shellwords.shellescape/0008","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"~文A😀2́}+"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0009","outcome":{"ok":{"str":"\\~\\文A\\😀2\\́\\}+"}}}
+{"args":[{"str":"ñ&\n\n^'\n{#9a+"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0010","outcome":{"ok":{"str":"\\ñ\\&'\n''\n'\\^\\''\n'\\{\\#9a+"}}}
+{"args":[{"str":"#aß́|^|,1/ :\u0000:é?\"*"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0011","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"[)--$X😀~>>]"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0012","outcome":{"ok":{"str":"\\[\\)--\\$X\\😀\\~\\>\\>\\]"}}}
+{"args":[{"str":"$@z/́{[^文B@"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0013","outcome":{"ok":{"str":"\\$@z/\\́\\{\\[\\^\\文B@"}}}
+{"args":[{"str":"😀^/ ( 中\\]\u0000%*"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0014","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"<  b b>a&&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0015","outcome":{"ok":{"str":"\\<\\ \\ b\\ b\\>a\\&\\&"}}}
+{"args":[{"str":") [/`.["}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0016","outcome":{"ok":{"str":"\\)\\ \\[/\\`.\\["}}}
+{"args":[{"str":"é😀/@0-ñ_"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0017","outcome":{"ok":{"str":"\\é\\😀/@0-\\ñ_"}}}
+{"args":[{"str":"}$é(\u0000^! 0"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0018","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"\nß^é@[`"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0019","outcome":{"ok":{"str":"'\n'\\ß\\^\\é@\\[\\`"}}}
+{"args":[{"str":" éA#"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0020","outcome":{"ok":{"str":"\\ \\éA\\#"}}}
+{"args":[{"str":" #\u0000Z@ñ&%y~_́"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0021","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":">"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0022","outcome":{"ok":{"str":"\\>"}}}
+{"args":[{"str":"za#{)\u0000ñ"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0023","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"<a><c&>&cbac"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0024","outcome":{"ok":{"str":"\\<a\\>\\<c\\&\\>\\&cbac"}}}
+{"args":[{"str":"文^<&C)2%{"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0025","outcome":{"ok":{"str":"\\文\\^\\<\\&C\\)2\\%\\{"}}}
+{"args":[{"str":"*-z\\`Y\u0000C\t"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0026","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"\\?éX(é0?a"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0027","outcome":{"ok":{"str":"\\\\\\?\\éX\\(\\é0\\?a"}}}
+{"args":[{"str":"xñ:~:\u0000"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0028","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":", B^$]+éYX"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0029","outcome":{"ok":{"str":",\\ B\\^\\$\\]+\\éYX"}}}
+{"args":[{"str":";$}"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0030","outcome":{"ok":{"str":"\\;\\$\\}"}}}
+{"args":[{"str":" ab&ba&<>a "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0031","outcome":{"ok":{"str":"\\ ab\\&ba\\&\\<\\>a\\ "}}}
+{"args":[{"str":"&&ab&<b><b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0032","outcome":{"ok":{"str":"\\&\\&ab\\&\\<b\\>\\<b"}}}
+{"args":[{"str":"@)"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0033","outcome":{"ok":{"str":"@\\)"}}}
+{"args":[{"str":"Z"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0034","outcome":{"ok":{"str":"Z"}}}
+{"args":[{"str":"\nß\\-"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0035","outcome":{"ok":{"str":"'\n'\\ß\\\\-"}}}
+{"args":[{"str":"#B(\t("}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0036","outcome":{"ok":{"str":"\\#B\\(\\\t\\("}}}
+{"args":[{"str":"2"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0037","outcome":{"ok":{"str":"2"}}}
+{"args":[{"str":"~;\\)\t"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0038","outcome":{"ok":{"str":"\\~\\;\\\\\\)\\\t"}}}
+{"args":[{"str":"ac>bc<&<><"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0039","outcome":{"ok":{"str":"ac\\>bc\\<\\&\\<\\>\\<"}}}
+{"args":[{"str":"[']&1]-]_"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0040","outcome":{"ok":{"str":"\\[\\'\\]\\&1\\]-\\]_"}}}
+{"args":[{"str":"ca"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0041","outcome":{"ok":{"str":"ca"}}}
+{"args":[{"str":"a>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0042","outcome":{"ok":{"str":"a\\>"}}}
+{"args":[{"str":"&a<cc<>accbc"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0043","outcome":{"ok":{"str":"\\&a\\<cc\\<\\>accbc"}}}
+{"args":[{"str":"aaabacaa&<<>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0044","outcome":{"ok":{"str":"aaabacaa\\&\\<\\<\\>"}}}
+{"args":[{"str":"=~>+c\u0000/,}1}$"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0045","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"|!文*|\u0000 ?-ß"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0046","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"😀b-<;-&\né B"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0047","outcome":{"ok":{"str":"\\😀b-\\<\\;-\\&'\n'\\é\\ B"}}}
+{"args":[{"str":"́b);0["}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0048","outcome":{"ok":{"str":"\\́b\\)\\;0\\["}}}
+{"args":[{"str":"aaab<c<"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0049","outcome":{"ok":{"str":"aaab\\<c\\<"}}}
+{"args":[{"str":"@{C:\\??9\n\\"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0050","outcome":{"ok":{"str":"@\\{C:\\\\\\?\\?9'\n'\\\\"}}}
+{"args":[{"str":"<a&&<&< c>bb"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0051","outcome":{"ok":{"str":"\\<a\\&\\&\\<\\&\\<\\ c\\>bb"}}}
+{"args":[{"str":"\\ ,C={zñZ[c~文ß*ß "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0052","outcome":{"ok":{"str":"\\\\\\ ,C\\=\\{z\\ñZ\\[c\\~\\文\\ß\\*\\ß\\ "}}}
+{"args":[{"str":",x`ña=9%"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0053","outcome":{"ok":{"str":",x\\`\\ña\\=9\\%"}}}
+{"args":[{"str":"文X\u0000\"́文/>!\t2[ñ_"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0054","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"$=$"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0055","outcome":{"ok":{"str":"\\$\\=\\$"}}}
+{"args":[{"str":"|{.0Y=\\"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0056","outcome":{"ok":{"str":"\\|\\{.0Y\\=\\\\"}}}
+{"args":[{"str":"\tc=Zz.!)"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0057","outcome":{"ok":{"str":"\\\tc\\=Zz.\\!\\)"}}}
+{"args":[{"str":"Á"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0058","outcome":{"ok":{"str":"A\\́"}}}
+{"args":[{"str":"<{.]c/?)(é~`Y"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0059","outcome":{"ok":{"str":"\\<\\{.\\]c/\\?\\)\\(\\é\\~\\`Y"}}}
+{"args":[{"str":"&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0060","outcome":{"ok":{"str":"\\&"}}}
+{"args":[{"str":"a&<&>bbc"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0061","outcome":{"ok":{"str":"a\\&\\<\\&\\>bbc"}}}
+{"args":[{"str":"?0\"="}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0062","outcome":{"ok":{"str":"\\?0\\\"\\="}}}
+{"args":[{"str":"@:é\ń\n😀)Y&(bZ,)XYb😀B*`😀>~\nañ!y!.1)X}+9"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0063","outcome":{"ok":{"str":"@:\\é'\n'\\́'\n'\\😀\\)Y\\&\\(bZ,\\)XYb\\😀B\\*\\`\\😀\\>\\~'\n'a\\ñ\\!y\\!.1\\)X\\}+9"}}}
+{"args":[{"str":"文ñ&y?"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0064","outcome":{"ok":{"str":"\\文\\ñ\\&y\\?"}}}
+{"args":[{"str":":% ^"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0065","outcome":{"ok":{"str":":\\%\\ \\^"}}}
+{"args":[{"str":"c&> <caa"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0066","outcome":{"ok":{"str":"c\\&\\>\\ \\<caa"}}}
+{"args":[{"str":"\n"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0067","outcome":{"ok":{"str":"'\n'"}}}
+{"args":[{"str":"Y,@*[;, ́&`中"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0068","outcome":{"ok":{"str":"Y,@\\*\\[\\;,\\ \\́\\&\\`\\中"}}}
+{"args":[{"str":"> b>&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0069","outcome":{"ok":{"str":"\\>\\ b\\>\\&"}}}
+{"args":[{"str":"\\ñé{?1X#\"]`\""}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0070","outcome":{"ok":{"str":"\\\\\\ñ\\é\\{\\?1X\\#\\\"\\]\\`\\\""}}}
+{"args":[{"str":"B,_ñ"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0071","outcome":{"ok":{"str":"B,_\\ñ"}}}
+{"args":[{"str":"&cbc"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0072","outcome":{"ok":{"str":"\\&cbc"}}}
+{"args":[{"str":"_-]$=//b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0073","outcome":{"ok":{"str":"_-\\]\\$\\=//b"}}}
+{"args":[{"str":";A|\n\u0000"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0074","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"ñ`')(1@:~;"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0075","outcome":{"ok":{"str":"\\ñ\\`\\'\\)\\(1@:\\~\\;"}}}
+{"args":[{"str":"a_[< C;{~+\\ñ\né%中😀%;ac'2=B"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0076","outcome":{"ok":{"str":"a_\\[\\<\\ C\\;\\{\\~+\\\\\\ñ'\n'\\é\\%\\中\\😀\\%\\;ac\\'2\\=B"}}}
+{"args":[{"str":"\n1\t$"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0077","outcome":{"ok":{"str":"'\n'1\\\t\\$"}}}
+{"args":[{"str":"z[<0)\naAX"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0078","outcome":{"ok":{"str":"z\\[\\<0\\)'\n'aAX"}}}
+{"args":[{"str":"1}|"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0079","outcome":{"ok":{"str":"1\\}\\|"}}}
+{"args":[{"str":" &<&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0080","outcome":{"ok":{"str":"\\ \\&\\<\\&"}}}
+{"args":[{"str":"c "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0081","outcome":{"ok":{"str":"c\\ "}}}
+{"args":[{"str":"2 %``;;:,}% ^😀,ñ c~^Cb%é! ñ'$0!_*ñ&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0082","outcome":{"ok":{"str":"2\\ \\%\\`\\`\\;\\;:,\\}\\%\\ \\^\\😀,\\ñ\\ c\\~\\^Cb\\%\\é\\!\\ \\ñ\\'\\$0\\!_\\*\\ñ\\&"}}}
+{"args":[{"str":"ß\\文"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0083","outcome":{"ok":{"str":"\\ß\\\\\\文"}}}
+{"args":[{"str":"*|)\n中.%+z中*(},^,`;!Zy[文éZ' 文((文?=A\u0000}1b$91@*中(C"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0084","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"\n文>^C[|ñ中,!~"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0085","outcome":{"ok":{"str":"'\n'\\文\\>\\^C\\[\\|\\ñ\\中,\\!\\~"}}}
+{"args":[{"str":"0X}[>X&XC"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0086","outcome":{"ok":{"str":"0X\\}\\[\\>X\\&XC"}}}
+{"args":[{"str":"xé`文c_\t.ßZC_"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0087","outcome":{"ok":{"str":"x\\é\\`\\文c_\\\t.\\ßZC_"}}}
+{"args":[{"str":"$YZ<x'Z|X\\~"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0088","outcome":{"ok":{"str":"\\$YZ\\<x\\'Z\\|X\\\\\\~"}}}
+{"args":[{"str":".2*!😀)z$"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0089","outcome":{"ok":{"str":".2\\*\\!\\😀\\)z\\$"}}}
+{"args":[{"str":"cb&<a "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0090","outcome":{"ok":{"str":"cb\\&\\<a\\ "}}}
+{"args":[{"str":"中><ßß "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0091","outcome":{"ok":{"str":"\\中\\>\\<\\ß\\ß\\ "}}}
+{"args":[{"str":"@"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0092","outcome":{"ok":{"str":"@"}}}
+{"args":[{"str":"& "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0093","outcome":{"ok":{"str":"\\&\\ "}}}
+{"args":[{"str":"文@"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0094","outcome":{"ok":{"str":"\\文@"}}}
+{"args":[{"str":">1.=\"#\u0000"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0095","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"😀́1\"0B'z:"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0096","outcome":{"ok":{"str":"\\😀\\́1\\\"0B\\'z:"}}}
+{"args":[{"str":"BZ1~@0́@b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0097","outcome":{"ok":{"str":"BZ1\\~@0\\́@b"}}}
+{"args":[{"str":" ="}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0098","outcome":{"ok":{"str":"\\ \\="}}}
+{"args":[{"str":"/a%("}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0099","outcome":{"ok":{"str":"/a\\%\\("}}}
+{"args":[{"str":"^CA\t"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0100","outcome":{"ok":{"str":"\\^CA\\\t"}}}
+{"args":[{"str":"$?}"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0101","outcome":{"ok":{"str":"\\$\\?\\}"}}}
+{"args":[{"str":"|z$$:"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0102","outcome":{"ok":{"str":"\\|z\\$\\$:"}}}
+{"args":[{"str":"(Aß_-cz{cy(\u0000"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0103","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"~"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0104","outcome":{"ok":{"str":"\\~"}}}
+{"args":[{"str":")bX́,Cb"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0105","outcome":{"ok":{"str":"\\)bX\\́,Cb"}}}
+{"args":[{"str":"&中́;>X.%9,>́$<9/9*文中,\\c^9}Z#0\nB{%{?%(b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0106","outcome":{"ok":{"str":"\\&\\中\\́\\;\\>X.\\%9,\\>\\́\\$\\<9/9\\*\\文\\中,\\\\c\\^9\\}Z\\#0'\n'B\\{\\%\\{\\?\\%\\(b"}}}
+{"args":[{"str":"c($"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0107","outcome":{"ok":{"str":"c\\(\\$"}}}
+{"args":[{"str":"<cc>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0108","outcome":{"ok":{"str":"\\<cc\\>"}}}
+{"args":[{"str":":}文(Y(B]!é1"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0109","outcome":{"ok":{"str":":\\}\\文\\(Y\\(B\\]\\!\\é1"}}}
+{"args":[{"str":" >a>a>  "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0110","outcome":{"ok":{"str":"\\ \\>a\\>a\\>\\ \\ "}}}
+{"args":[{"str":"c>>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0111","outcome":{"ok":{"str":"c\\>\\>"}}}
+{"args":[{"str":"z Y\u0000"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0112","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"=é>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0113","outcome":{"ok":{"str":"\\=\\é\\>"}}}
+{"args":[{"str":"c:😀<$ñ*"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0114","outcome":{"ok":{"str":"c:\\😀\\<\\$\\ñ\\*"}}}
+{"args":[{"str":"%x-"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0115","outcome":{"ok":{"str":"\\%x-"}}}
+{"args":[{"str":"bac<&a ca&&<b<&<<<b >a<cb<  abaa  <a &<bb"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0116","outcome":{"ok":{"str":"bac\\<\\&a\\ ca\\&\\&\\<b\\<\\&\\<\\<\\<b\\ \\>a\\<cb\\<\\ \\ abaa\\ \\ \\<a\\ \\&\\<bb"}}}
+{"args":[{"str":">c c&&b "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0117","outcome":{"ok":{"str":"\\>c\\ c\\&\\&b\\ "}}}
+{"args":[{"str":">b<><>b>> >&b&>cb <aba"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0118","outcome":{"ok":{"str":"\\>b\\<\\>\\<\\>b\\>\\>\\ \\>\\&b\\&\\>cb\\ \\<aba"}}}
+{"args":[{"str":"^"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0119","outcome":{"ok":{"str":"\\^"}}}
+{"args":[{"str":"*:z\"|{b~ 9"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0120","outcome":{"ok":{"str":"\\*:z\\\"\\|\\{b\\~\\ 9"}}}
+{"args":[{"str":"}|]"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0121","outcome":{"ok":{"str":"\\}\\|\\]"}}}
+{"args":[{"str":"&<aac&b& "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0122","outcome":{"ok":{"str":"\\&\\<aac\\&b\\&\\ "}}}
+{"args":[{"str":"'Y}"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0123","outcome":{"ok":{"str":"\\'Y\\}"}}}
+{"args":[{"str":"yCa+(.X\\ b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0124","outcome":{"ok":{"str":"yCa+\\(.X\\\\\\ b"}}}
+{"args":[{"str":"?==a"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0125","outcome":{"ok":{"str":"\\?\\=\\=a"}}}
+{"args":[{"str":" c > &>cc &<"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0126","outcome":{"ok":{"str":"\\ c\\ \\>\\ \\&\\>cc\\ \\&\\<"}}}
+{"args":[{"str":"ßYA+"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0127","outcome":{"ok":{"str":"\\ßYA+"}}}
+{"args":[{"str":"&c&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0128","outcome":{"ok":{"str":"\\&c\\&"}}}
+{"args":[{"str":"&&cb>a"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0129","outcome":{"ok":{"str":"\\&\\&cb\\>a"}}}
+{"args":[{"str":"~)"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0130","outcome":{"ok":{"str":"\\~\\)"}}}
+{"args":[{"str":" ))?< :文\u0000"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0131","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"c\""}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0132","outcome":{"ok":{"str":"c\\\""}}}
+{"args":[{"str":"中@`"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0133","outcome":{"ok":{"str":"\\中@\\`"}}}
+{"args":[{"str":"=^|x+.\""}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0134","outcome":{"ok":{"str":"\\=\\^\\|x+.\\\""}}}
+{"args":[{"str":"[.ñ\\2<=😀)😀ñ*-é`ñ+*:ñ:'?(2a\\(@?+́ !中é9["}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0135","outcome":{"ok":{"str":"\\[.\\ñ\\\\2\\<\\=\\😀\\)\\😀\\ñ\\*-\\é\\`\\ñ+\\*:\\ñ:\\'\\?\\(2a\\\\\\(@\\?+\\́\\ \\!\\中\\é9\\["}}}
+{"args":[{"str":"文文bA9"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0136","outcome":{"ok":{"str":"\\文\\文bA9"}}}
+{"args":[{"str":"%ßY@*0!"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0137","outcome":{"ok":{"str":"\\%\\ßY@\\*0\\!"}}}
+{"args":[{"str":"B1/B$"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0138","outcome":{"ok":{"str":"B1/B\\$"}}}
+{"args":[{"str":"😀=A\\9,.́aA"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0139","outcome":{"ok":{"str":"\\😀\\=A\\\\9,.\\́aA"}}}
+{"args":[{"str":"X$=\\A~Aßß0文é"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0140","outcome":{"ok":{"str":"X\\$\\=\\\\A\\~A\\ß\\ß0\\文\\é"}}}
+{"args":[{"str":"ZBz:9X#"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0141","outcome":{"ok":{"str":"ZBz:9X\\#"}}}
+{"args":[{"str":"["}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0142","outcome":{"ok":{"str":"\\["}}}
+{"args":[{"str":"Czb|$@"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0143","outcome":{"ok":{"str":"Czb\\|\\$@"}}}
+{"args":[{"str":"x"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0144","outcome":{"ok":{"str":"x"}}}
+{"args":[{"str":"x\\Z@="}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0145","outcome":{"ok":{"str":"x\\\\Z@\\="}}}
+{"args":[{"str":"9@A:Ya中X}}\t. \né@\tA<2!\u0000'y\\😀=z]\n+ ,@中+文{.2\"ß}(Z"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0146","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"<c< "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0147","outcome":{"ok":{"str":"\\<c\\<\\ "}}}
+{"args":[{"str":" 1>\u0000\n&{#Y:ß"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0148","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"文}9a"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0149","outcome":{"ok":{"str":"\\文\\}9a"}}}
+{"args":[{"str":"<,& =B`;/"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0150","outcome":{"ok":{"str":"\\<,\\&\\ \\=B\\`\\;/"}}}
+{"args":[{"str":"?|A!文ß@'|"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0151","outcome":{"ok":{"str":"\\?\\|A\\!\\文\\ß@\\'\\|"}}}
+{"args":[{"str":":a':?"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0152","outcome":{"ok":{"str":":a\\':\\?"}}}
+{"args":[{"str":" ac  a<a>&c<"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0153","outcome":{"ok":{"str":"\\ ac\\ \\ a\\<a\\>\\&c\\<"}}}
+{"args":[{"str":">c c c>&cabb"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0154","outcome":{"ok":{"str":"\\>c\\ c\\ c\\>\\&cabb"}}}
+{"args":[{"str":"&c><< a&<<<&<a"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0155","outcome":{"ok":{"str":"\\&c\\>\\<\\<\\ a\\&\\<\\<\\<\\&\\<a"}}}
+{"args":[{"str":"\t"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0156","outcome":{"ok":{"str":"\\\t"}}}
+{"args":[{"str":"&?cC#ñ[\"b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0157","outcome":{"ok":{"str":"\\&\\?cC\\#\\ñ\\[\\\"b"}}}
+{"args":[{"str":"![|ñ"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0158","outcome":{"ok":{"str":"\\!\\[\\|\\ñ"}}}
+{"args":[{"str":"\\.X"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0159","outcome":{"ok":{"str":"\\\\.X"}}}
+{"args":[{"str":" &aa < >"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0160","outcome":{"ok":{"str":"\\ \\&aa\\ \\<\\ \\>"}}}
+{"args":[{"str":"\ta-\n\nA\tC@0"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0161","outcome":{"ok":{"str":"\\\ta-'\n''\n'A\\\tC@0"}}}
+{"args":[{"str":"+X1,Y'é<-b😀"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0162","outcome":{"ok":{"str":"+X1,Y\\'\\é\\<-b\\😀"}}}
+{"args":[{"str":"!/y中a!]"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0163","outcome":{"ok":{"str":"\\!/y\\中a\\!\\]"}}}
+{"args":[{"str":"0; z"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0164","outcome":{"ok":{"str":"0\\;\\ z"}}}
+{"args":[{"str":"<a&b <c>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0165","outcome":{"ok":{"str":"\\<a\\&b\\ \\<c\\>"}}}
+{"args":[{"str":"b<"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0166","outcome":{"ok":{"str":"b\\<"}}}
+{"args":[{"str":"{"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0167","outcome":{"ok":{"str":"\\{"}}}
+{"args":[{"str":">bc a"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0168","outcome":{"ok":{"str":"\\>bc\\ a"}}}
+{"args":[{"str":"c>><a<c>b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0169","outcome":{"ok":{"str":"c\\>\\>\\<a\\<c\\>b"}}}
+{"args":[{"str":"c .X_$/"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0170","outcome":{"ok":{"str":"c\\ .X_\\$/"}}}
+{"args":[{"str":"cac&> a ccc"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0171","outcome":{"ok":{"str":"cac\\&\\>\\ a\\ ccc"}}}
+{"args":[{"str":"x\u0000y-'@z😀0~0"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0172","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"(ñ\\|"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0173","outcome":{"ok":{"str":"\\(\\ñ\\\\\\|"}}}
+{"args":[{"str":"c:ñ|]>^\u0000|^<"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0174","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"文!0) [=(:é"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0175","outcome":{"ok":{"str":"\\文\\!0\\)\\ \\[\\=\\(:\\é"}}}
+{"args":[{"str":"&>>a  &a&<a "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0176","outcome":{"ok":{"str":"\\&\\>\\>a\\ \\ \\&a\\&\\<a\\ "}}}
+{"args":[{"str":"B> ~文:B B9"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0177","outcome":{"ok":{"str":"B\\>\\ \\~\\文:B\\ B9"}}}
+{"args":[{"str":"b &aaa&< c"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0178","outcome":{"ok":{"str":"b\\ \\&aaa\\&\\<\\ c"}}}
+{"args":[{"str":"Cß0<}.Z.'@-@"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0179","outcome":{"ok":{"str":"C\\ß0\\<\\}.Z.\\'@-@"}}}
+{"args":[{"str":"z/?中!文1}"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0180","outcome":{"ok":{"str":"z/\\?\\中\\!\\文1\\}"}}}
+{"args":[{"str":">^ \n,>9&😀"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0181","outcome":{"ok":{"str":"\\>\\^\\ '\n',\\>9\\&\\😀"}}}
+{"args":[{"str":"z中0\"_Zz$Z2&\n"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0182","outcome":{"ok":{"str":"z\\中0\\\"_Zz\\$Z2\\&'\n'"}}}
+{"args":[{"str":"$ñ$c"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0183","outcome":{"ok":{"str":"\\$\\ñ\\$c"}}}
+{"args":[{"str":"-<z=c_ñ😀\n$;"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0184","outcome":{"ok":{"str":"-\\<z\\=c_\\ñ\\😀'\n'\\$\\;"}}}
+{"args":[{"str":"😀"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0185","outcome":{"ok":{"str":"\\😀"}}}
+{"args":[{"str":"\\zB<|_"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0186","outcome":{"ok":{"str":"\\\\zB\\<\\|_"}}}
+{"args":[{"str":" ,2 +"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0187","outcome":{"ok":{"str":"\\ ,2\\ +"}}}
+{"args":[{"str":"\n%_$('>\"y"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0188","outcome":{"ok":{"str":"'\n'\\%_\\$\\(\\'\\>\\\"y"}}}
+{"args":[{"str":"+!/'[<a\"[ayx😀b>c=,=Cbb^x\n"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0189","outcome":{"ok":{"str":"+\\!/\\'\\[\\<a\\\"\\[ayx\\😀b\\>c\\=,\\=Cbb\\^x'\n'"}}}
+{"args":[{"str":"x0'é}X"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0190","outcome":{"ok":{"str":"x0\\'\\é\\}X"}}}
+{"args":[{"str":" ab"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0191","outcome":{"ok":{"str":"\\ ab"}}}
+{"args":[{"str":"%#<(<\nÁ\\>/中ýA./9:zzaZb9*9cx中.a="}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0192","outcome":{"ok":{"str":"\\%\\#\\<\\(\\<'\n'A\\́\\\\\\>/\\中y\\́A./9:zzaZb9\\*9cx\\中.a\\="}}}
+{"args":[{"str":"z😀@^A; :Zß{9"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0193","outcome":{"ok":{"str":"z\\😀@\\^A\\;\\ :Z\\ß\\{9"}}}
+{"args":[{"str":"C"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0194","outcome":{"ok":{"str":"C"}}}
+{"args":[{"str":"文é#%b文;\t^"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0195","outcome":{"ok":{"str":"\\文\\é\\#\\%b\\文\\;\\\t\\^"}}}
+{"args":[{"str":"+Y"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0196","outcome":{"ok":{"str":"+Y"}}}
+{"args":[{"str":"bb a>b &"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0197","outcome":{"ok":{"str":"bb\\ a\\>b\\ \\&"}}}
+{"args":[{"str":"![文BCß{文"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0198","outcome":{"ok":{"str":"\\!\\[\\文BC\\ß\\{\\文"}}}
+{"args":[{"str":"c a&  >cc"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0199","outcome":{"ok":{"str":"c\\ a\\&\\ \\ \\>cc"}}}
+{"args":[{"str":" b>ca"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0200","outcome":{"ok":{"str":"\\ b\\>ca"}}}
+{"args":[{"str":"(X́ß,{"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0201","outcome":{"ok":{"str":"\\(X\\́\\ß,\\{"}}}
+{"args":[{"str":"zC_B"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0202","outcome":{"ok":{"str":"zC_B"}}}
+{"args":[{"str":">Y? 2ß\"\\/é"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0203","outcome":{"ok":{"str":"\\>Y\\?\\ 2\\ß\\\"\\\\/\\é"}}}
+{"args":[{"str":"a&><>ba<&&b&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0204","outcome":{"ok":{"str":"a\\&\\>\\<\\>ba\\<\\&\\&b\\&"}}}
+{"args":[{"str":"b\""}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0205","outcome":{"ok":{"str":"b\\\""}}}
+{"args":[{"str":"b &a>&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0206","outcome":{"ok":{"str":"b\\ \\&a\\>\\&"}}}
+{"args":[{"str":"c?x😀~B)({`"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0207","outcome":{"ok":{"str":"c\\?x\\😀\\~B\\)\\(\\{\\`"}}}
+{"args":[{"str":"xßA22\"="}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0208","outcome":{"ok":{"str":"x\\ßA22\\\"\\="}}}
+{"args":[{"str":"!😀"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0209","outcome":{"ok":{"str":"\\!\\😀"}}}
+{"args":[{"str":"~%(ßéC $/<c"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0210","outcome":{"ok":{"str":"\\~\\%\\(\\ß\\éC\\ \\$/\\<c"}}}
+{"args":[{"str":"><"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0211","outcome":{"ok":{"str":"\\>\\<"}}}
+{"args":[{"str":"b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0212","outcome":{"ok":{"str":"b"}}}
+{"args":[{"str":"$cbYC"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0213","outcome":{"ok":{"str":"\\$cbYC"}}}
+{"args":[{"str":"<{/}́;"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0214","outcome":{"ok":{"str":"\\<\\{/\\}\\́\\;"}}}
+{"args":[{"str":"c> "}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0215","outcome":{"ok":{"str":"c\\>\\ "}}}
+{"args":[{"str":"b>&ca"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0216","outcome":{"ok":{"str":"b\\>\\&ca"}}}
+{"args":[{"str":"x@0😀😀&^y&> 😀'%y~BY' 文_29=!y\\;[!c}文[~\\)b\nA, 1A"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0217","outcome":{"ok":{"str":"x@0\\😀\\😀\\&\\^y\\&\\>\\ \\😀\\'\\%y\\~BY\\'\\ \\文_29\\=\\!y\\\\\\;\\[\\!c\\}\\文\\[\\~\\\\\\)b'\n'A,\\ 1A"}}}
+{"args":[{"str":">b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0218","outcome":{"ok":{"str":"\\>b"}}}
+{"args":[{"str":"c<b<&c>a><bca<a><b>b< &&a>bc>b&a&bbbb&>><&& b"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0219","outcome":{"ok":{"str":"c\\<b\\<\\&c\\>a\\>\\<bca\\<a\\>\\<b\\>b\\<\\ \\&\\&a\\>bc\\>b\\&a\\&bbbb\\&\\>\\>\\<\\&\\&\\ b"}}}
+{"args":[{"str":"^/c->a!. Y-ñ"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0220","outcome":{"ok":{"str":"\\^/c-\\>a\\!.\\ Y-\\ñ"}}}
+{"args":[{"str":"|X C'#@_ñ́y"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0221","outcome":{"ok":{"str":"\\|X\\ C\\'\\#@_\\ñ\\́y"}}}
+{"args":[{"str":"́中"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0222","outcome":{"ok":{"str":"\\́\\中"}}}
+{"args":[{"str":"&=#//c_"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0223","outcome":{"ok":{"str":"\\&\\=\\#//c_"}}}
+{"args":[{"str":"2+2/&x`!;b-"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0224","outcome":{"ok":{"str":"2+2/\\&x\\`\\!\\;b-"}}}
+{"args":[{"str":"a]\\x;"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0225","outcome":{"ok":{"str":"a\\]\\\\x\\;"}}}
+{"args":[{"str":"b< >>&<b <>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0226","outcome":{"ok":{"str":"b\\<\\ \\>\\>\\&\\<b\\ \\<\\>"}}}
+{"args":[{"str":"c ><c>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0227","outcome":{"ok":{"str":"c\\ \\>\\<c\\>"}}}
+{"args":[{"str":"b,\\"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0228","outcome":{"ok":{"str":"b,\\\\"}}}
+{"args":[{"str":"?|"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0229","outcome":{"ok":{"str":"\\?\\|"}}}
+{"args":[{"str":"*{?:z\\&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0230","outcome":{"ok":{"str":"\\*\\{\\?:z\\\\\\&"}}}
+{"args":[{"str":"éZc{=)😀#\\"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0231","outcome":{"ok":{"str":"\\éZc\\{\\=\\)\\😀\\#\\\\"}}}
+{"args":[{"str":">+^"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0232","outcome":{"ok":{"str":"\\>+\\^"}}}
+{"args":[{"str":"\\`bbZ'*éC"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0233","outcome":{"ok":{"str":"\\\\\\`bbZ\\'\\*\\éC"}}}
+{"args":[{"str":"é@+X+"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0234","outcome":{"ok":{"str":"\\é@+X+"}}}
+{"args":[{"str":" <ba"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0235","outcome":{"ok":{"str":"\\ \\<ba"}}}
+{"args":[{"str":"X_中_1y中$\n#_"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0236","outcome":{"ok":{"str":"X_\\中_1y\\中\\$'\n'\\#_"}}}
+{"args":[{"str":"1Y=1B@<%́##}"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0237","outcome":{"ok":{"str":"1Y\\=1B@\\<\\%\\́\\#\\#\\}"}}}
+{"args":[{"str":"c>b>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0238","outcome":{"ok":{"str":"c\\>b\\>"}}}
+{"args":[{"str":"&><&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0239","outcome":{"ok":{"str":"\\&\\>\\<\\&"}}}
+{"args":[{"str":"文Z"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0240","outcome":{"ok":{"str":"\\文Z"}}}
+{"args":[{"str":"é11YyC&@>/*\\{Y😀Y$ñz2(0\nBZ😀]_\"\u0000^z!`b́`"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0241","outcome":{"raise":{"message":"NUL character","type":"ArgumentError"}}}
+{"args":[{"str":"!X+Zx^-Y;?,"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0242","outcome":{"ok":{"str":"\\!X+Zx\\^-Y\\;\\?,"}}}
+{"args":[{"str":"a & bccb"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0243","outcome":{"ok":{"str":"a\\ \\&\\ bccb"}}}
+{"args":[{"str":" &cca>aacc<>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0244","outcome":{"ok":{"str":"\\ \\&cca\\>aacc\\<\\>"}}}
+{"args":[{"str":")-;\"'"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0245","outcome":{"ok":{"str":"\\)-\\;\\\"\\'"}}}
+{"args":[{"str":"́-)BaB1é"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0246","outcome":{"ok":{"str":"\\́-\\)BaB1\\é"}}}
+{"args":[{"str":"@c '|b[>ñ0́$"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0247","outcome":{"ok":{"str":"@c\\ \\'\\|b\\[\\>\\ñ0\\́\\$"}}}
+{"args":[{"str":"ñ"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0248","outcome":{"ok":{"str":"\\ñ"}}}
+{"args":[{"str":"\\y ayxB]> ñ"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0249","outcome":{"ok":{"str":"\\\\y\\ ayxB\\]\\>\\ \\ñ"}}}
+{"args":[{"str":".?y!"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0250","outcome":{"ok":{"str":".\\?y\\!"}}}
+{"args":[{"str":":\"`9+"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0251","outcome":{"ok":{"str":":\\\"\\`9+"}}}
+{"args":[{"str":"x`"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0252","outcome":{"ok":{"str":"x\\`"}}}
+{"args":[{"str":"\"c中="}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0253","outcome":{"ok":{"str":"\\\"c\\中\\="}}}
+{"args":[{"str":"ñy"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0254","outcome":{"ok":{"str":"\\ñy"}}}
+{"args":[{"str":"́\"x-{};9"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0255","outcome":{"ok":{"str":"\\́\\\"x-\\{\\}\\;9"}}}
+{"args":[{"str":"b &bb& &<> <"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0256","outcome":{"ok":{"str":"b\\ \\&bb\\&\\ \\&\\<\\>\\ \\<"}}}
+{"args":[{"str":","}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0257","outcome":{"ok":{"str":","}}}
+{"args":[{"str":" cc&"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0258","outcome":{"ok":{"str":"\\ cc\\&"}}}
+{"args":[{"str":"}*c&?"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0259","outcome":{"ok":{"str":"\\}\\*c\\&\\?"}}}
+{"args":[{"str":" @\"é\nC',"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0260","outcome":{"ok":{"str":"\\ @\\\"\\é'\n'C\\',"}}}
+{"args":[{"str":"\n@y("}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0261","outcome":{"ok":{"str":"'\n'@y\\("}}}
+{"args":[{"str":" b~:/z"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0262","outcome":{"ok":{"str":"\\ b\\~:/z"}}}
+{"args":[{"str":"b\\{<-Y\\"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0263","outcome":{"ok":{"str":"b\\\\\\{\\<-Y\\\\"}}}
+{"args":[{"str":"`B~.`19y$+"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0264","outcome":{"ok":{"str":"\\`B\\~.\\`19y\\$+"}}}
+{"args":[{"str":"   b&><"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0265","outcome":{"ok":{"str":"\\ \\ \\ b\\&\\>\\<"}}}
+{"args":[{"str":"y)a.\"\t"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0266","outcome":{"ok":{"str":"y\\)a.\\\"\\\t"}}}
+{"args":[{"str":" >a>"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0267","outcome":{"ok":{"str":"\\ \\>a\\>"}}}
+{"args":[{"str":"> <&c bacb"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0268","outcome":{"ok":{"str":"\\>\\ \\<\\&c\\ bacb"}}}
+{"args":[{"str":"!_&/'B*x&#"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0269","outcome":{"ok":{"str":"\\!_\\&/\\'B\\*x\\&\\#"}}}
+{"args":[{"str":")B ^X"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0270","outcome":{"ok":{"str":"\\)B\\ \\^X"}}}
+{"args":[{"str":"/-yY"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0271","outcome":{"ok":{"str":"/-yY"}}}
+{"args":[{"str":"`;ß[béY|"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0272","outcome":{"ok":{"str":"\\`\\;\\ß\\[b\\éY\\|"}}}
+{"args":[{"str":"+é|#)yñ^?("}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0273","outcome":{"ok":{"str":"+\\é\\|\\#\\)y\\ñ\\^\\?\\("}}}
+{"args":[{"str":"<< >&a <"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0274","outcome":{"ok":{"str":"\\<\\<\\ \\>\\&a\\ \\<"}}}
+{"args":[{"str":"^;\\@a\"!!'-"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0275","outcome":{"ok":{"str":"\\^\\;\\\\@a\\\"\\!\\!\\'-"}}}
+{"args":[{"str":"&😀`"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0276","outcome":{"ok":{"str":"\\&\\😀\\`"}}}
+{"args":[{"str":"=\\^x))&^*;0"}],"fn":"Shellwords.shellescape","from":"generated","id":"Shellwords.shellescape/0277","outcome":{"ok":{"str":"\\=\\\\\\^x\\)\\)\\&\\^\\*\\;0"}}}

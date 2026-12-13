@@ -194,8 +194,32 @@ def recorded_literals(cases: list[dict]) -> tuple[set, set]:
     return strs, ints
 
 
+QUOTED_RE = re.compile(r"""(["'`])((?:\\.|(?!\1).)*)\1""", re.S)
+
+
+def unescape(raw: str) -> str:
+    try:
+        return raw.encode("latin-1", "backslashreplace").decode("unicode_escape")
+    except (UnicodeDecodeError, ValueError):
+        return raw
+
+
 def original_literals(source: Path) -> tuple[set, set]:
+    """The strings and integers the original's source spells. Python is parsed; other languages
+    are scanned for quoted text and numbers, which may count a little more than their literals."""
     strs, ints = set(), set()
+    if source.suffix != ".py":
+        text = "\n".join(line for line in source.read_text(encoding="utf-8").splitlines()
+                         if not line.lstrip().startswith(("#", "//", "*", "/*")))
+        for m in QUOTED_RE.finditer(text):
+            strs.update({m.group(2), unescape(m.group(2))})
+        for m in INT_RE.finditer(QUOTED_RE.sub(" ", text)):
+            try:
+                v = int(m.group(1).replace("_", ""), 0)
+            except ValueError:
+                continue
+            ints.update({v, -v})
+        return strs, ints
     for node in ast.walk(ast.parse(source.read_text(encoding="utf-8"))):
         if isinstance(node, ast.Constant):
             if isinstance(node.value, str):

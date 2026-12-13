@@ -4,6 +4,12 @@ inputs lean-anything generates for them.
 A type expression is a small JSON object: {"t": "int"}, {"t": "list", "of": T},
 {"t": "tuple", "of": [T, ...]}, {"t": "optional", "of": T}, {"t": "dict", "key": K, "value": V},
 and "str", "bool", "float", "bytes", "none". Anything else is {"t": "unsupported", "why": ...}.
+
+An int may be bounded. {"t": "int", "bits": 64, "signed": true} is a fixed-width integer, as
+in Go or Rust: its Lean type is Int64 (or UInt8, ...) and generated inputs stay in its range.
+{"t": "int", "range": [lo, hi]} is an unbounded Lean Int whose inputs stay in [lo, hi], such
+as a JavaScript number that holds an integer. {"t": "int", "js": "bigint"} is a JavaScript
+bigint.
 """
 
 from __future__ import annotations
@@ -11,6 +17,7 @@ from __future__ import annotations
 import ast
 import math
 import random
+import re
 import struct
 
 from .runtime import wire
@@ -27,9 +34,31 @@ LEAN_SCALARS = {
 }
 
 
+WIDTHS = (8, 16, 32, 64)
+
+
+def int_bounds(t: dict) -> tuple[int, int] | None:
+    """The values a bounded int type can hold, or None when it is unbounded."""
+    if "bits" in t:
+        b = t["bits"]
+        return (-(1 << (b - 1)), (1 << (b - 1)) - 1) if t.get("signed", True) else (0, (1 << b) - 1)
+    if "range" in t:
+        return t["range"][0], t["range"][1]
+    return None
+
+
+def int_name(t: dict) -> str:
+    """int8 ... int64 and uint8 ... uint64 for a fixed-width int, int otherwise."""
+    if "bits" in t:
+        return f"{'' if t.get('signed', True) else 'u'}int{t['bits']}"
+    return "int"
+
+
 def problems(t: dict, where: str = "") -> list[str]:
     """Why a type cannot cross to Lean; empty when it can."""
     kind = t.get("t")
+    if kind == "int" and "bits" in t and t["bits"] not in WIDTHS:
+        return [f"{where or 'it'} is an integer of {t['bits']} bits; Lean has 8, 16, 32 and 64"]
     if kind in SCALARS:
         return []
     if kind == "missing":
@@ -47,6 +76,8 @@ def problems(t: dict, where: str = "") -> list[str]:
 
 def lean_type(t: dict) -> str:
     kind = t["t"]
+    if kind == "int" and "bits" in t:
+        return f"{'Int' if t.get('signed', True) else 'UInt'}{t['bits']}"
     if kind in LEAN_SCALARS:
         return LEAN_SCALARS[kind]
     if kind == "list":
@@ -74,6 +105,8 @@ def python_type(t: dict) -> str:
     kind = t["t"]
     if kind == "none":
         return "None"
+    if kind == "int":
+        return int_name(t)
     if kind in SCALARS:
         return kind
     if kind == "list":
@@ -106,6 +139,14 @@ def nested_tuple_problem(t: dict) -> str | None:
 # ---------------------------------------------------------------------------
 # Types written as text, for `bridge --types` and `analyze`
 
+FIXED_NAMES = {
+    **{f"int{b}": {"t": "int", "bits": b, "signed": True} for b in WIDTHS},
+    **{f"uint{b}": {"t": "int", "bits": b, "signed": False} for b in WIDTHS},
+    "byte": {"t": "int", "bits": 8, "signed": False},
+    "rune": {"t": "int", "bits": 32, "signed": True},
+}
+
+
 def from_ast(node) -> dict:
     """A type annotation in Python source as a type expression."""
     if node is None:
@@ -120,6 +161,8 @@ def from_ast(node) -> dict:
     if isinstance(node, ast.Name):
         if node.id in ("int", "str", "bool", "float", "bytes"):
             return {"t": node.id}
+        if node.id in FIXED_NAMES:
+            return dict(FIXED_NAMES[node.id])
         if node.id == "None":
             return {"t": "none"}
         if node.id in ("list", "dict", "tuple", "List", "Dict", "Tuple"):
@@ -155,9 +198,13 @@ def from_ast(node) -> dict:
 
 def parse_signature(text: str) -> tuple[str, list[tuple[str, dict]], dict]:
     """`name(a: int, b: str = 'x') -> bool` as (name, [(param, type)], return type)."""
-    src = text.strip()
-    if not src.startswith("def "):
-        src = "def " + src
+    src = text.strip().removeprefix("def ").strip()
+    # A name of another language (`Shellwords.escape`, `Foo::bar`) is not a Python identifier.
+    name_m = re.match(r"([^\s(]+)\s*\(", src)
+    real_name = name_m.group(1) if name_m else None
+    if real_name and not real_name.isidentifier():
+        src = "_f" + src[name_m.end(1):]
+    src = "def " + src
     if not src.rstrip().endswith(":"):
         src += ": ..."
     fn = ast.parse(src).body[0]
@@ -165,7 +212,7 @@ def parse_signature(text: str) -> tuple[str, list[tuple[str, dict]], dict]:
         raise ValueError(f"not a signature: {text}")
     a = fn.args
     params = [(p.arg, from_ast(p.annotation)) for p in a.posonlyargs + a.args + a.kwonlyargs]
-    return fn.name, params, from_ast(fn.returns)
+    return real_name or fn.name, params, from_ast(fn.returns)
 
 
 # ---------------------------------------------------------------------------
@@ -210,8 +257,27 @@ class Domain:
     def ok_int(self, n: int) -> bool:
         return (self.min is None or n >= self.min) and (self.max is None or n <= self.max)
 
+    def for_int(self, t: dict) -> "Domain":
+        """This domain narrowed to what a bounded int type can hold."""
+        bounds = int_bounds(t)
+        if bounds is None:
+            return self
+        d = Domain({"max_len": self.max_len, "alphabet": self.alphabet})
+        d.min = bounds[0] if self.min is None else max(bounds[0], self.min)
+        d.max = bounds[1] if self.max is None else min(bounds[1], self.max)
+        d.from_type = self.min is None and self.max is None
+        return d
+
 
 def gen_int(rng: random.Random, d: Domain) -> int:
+    if getattr(d, "from_type", False):
+        # Only the type bounds the value: draw as for an unbounded int, then keep it in range,
+        # so small values stay common and the ends of the range come up often.
+        r = rng.random()
+        if r < 0.15:
+            return rng.choice([d.min, d.max, d.min + 1, d.max - 1])
+        v = gen_int(rng, Domain())
+        return d.clip(abs(v) if d.min >= 0 else v)
     if d.min is not None or d.max is not None:
         lo = d.min if d.min is not None else (d.max - 1000)
         hi = d.max if d.max is not None else (d.min + 1000)
@@ -257,7 +323,7 @@ def gen_str(rng: random.Random, d: Domain) -> str:
 def generate(t: dict, rng: random.Random, d: Domain):
     kind = t["t"]
     if kind == "int":
-        return gen_int(rng, d)
+        return gen_int(rng, d.for_int(t))
     if kind == "bool":
         return rng.random() < 0.5
     if kind == "float":
@@ -286,6 +352,7 @@ def edges(t: dict, d: Domain) -> list:
     """A few boundary values of a type, always tried."""
     kind = t["t"]
     if kind == "int":
+        d = d.for_int(t)
         vals = [d.clip(n) for n in INT_EDGES[:9]]
         if d.min is not None:
             vals += [d.min, d.min + 1]
@@ -327,7 +394,7 @@ def near(t: dict, v, rng: random.Random, d: Domain):
     a list one item more or less, a flipped bool, ..."""
     kind = t["t"]
     if kind == "int":
-        return d.clip(v + rng.choice([-1, 1]))
+        return d.for_int(t).clip(v + rng.choice([-1, 1]))
     if kind == "bool":
         return not v
     if kind == "float":

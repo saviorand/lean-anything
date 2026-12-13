@@ -1,0 +1,14 @@
+{
+  "props": [
+    {
+      "name": "Props.noHyphen",
+      "function": "escapeStringRegexp"
+    },
+    {
+      "name": "Props.plainUnchanged",
+      "function": "escapeStringRegexp"
+    }
+  ],
+  "props_sha256": "3deefdc672c34714ad56b39231bf479a49b09db376219684055191dc8fbc7e98",
+  "props_frozen_at": "2026-12-13T08:51:25+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "tool": "0.1.0",
+  "passed_at": "2026-12-13T11:16:26+00:00",
+  "recording": {
+    "sha256": "4c60594a1f4f4ac2d975b4793280d3976b262a1ea2dbeadf3b8f70780491b595"
+  },
+  "known_diffs": 0,
+  "props": [
+    {
+      "name": "Props.halvesBelowMod",
+      "function": "Checksum"
+    },
+    {
+      "name": "Props.emptyIsOne",
+      "function": "Checksum"
+    }
+  ],
+  "props_sha256": "6c67eb07ccbc0520c96abe9ee427548f851811ee979c0c8eecf0b9e6dbe6d84e",
+  "reference_sha256": "5ac4cc9fd4440d988d3592e5c3f17e300ad444c253f131616b30f60d77487bd0",
+  "held_out_seed": 2026,
+  "port_sha256": "b28bd105839c92c0ff03a79cf85150ee004a142fe925fc3f6c5dcc7805e39b78"
+}

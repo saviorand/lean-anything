@@ -49,12 +49,17 @@ def isCore (env : Environment) (c : Name) : Bool :=
 def isPortModule (cfg : Config) (m : Name) : Bool :=
   cfg.portRoots.any (·.isPrefixOf m)
 
+/-- The machine's word size is not input: every `USize`, the usual index of a fast array loop,
+mentions it, and it cannot read a file, the clock or the recording. -/
+def platformWordSize : List Name := [`System.Platform.numBits, `System.Platform.getNumBits]
+
 /-- Core constants that do input or output, or step outside the logic. -/
 def isIO (c : Name) : Bool :=
-  [`IO, `EIO, `BaseIO, `System].any (·.isPrefixOf c) ||
-  (match c with
-   | .str _ s => s.startsWith "unsafe" || s == "ptrAddrUnsafe"
-   | _ => false)
+  !platformWordSize.contains c &&
+  ([`IO, `EIO, `BaseIO, `System].any (·.isPrefixOf c) ||
+   (match c with
+    | .str _ s => s.startsWith "unsafe" || s == "ptrAddrUnsafe"
+    | _ => false))
 
 structure Reach where
   visited : NameSet := {}

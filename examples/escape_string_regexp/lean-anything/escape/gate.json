@@ -1,0 +1,22 @@
+{
+  "tool": "0.1.0",
+  "passed_at": "2026-12-13T08:53:31+00:00",
+  "recording": {
+    "sha256": "281c56c56f1372deeaf193db59fbdfc995af626992f20d00d367ab2ead51a9b2"
+  },
+  "known_diffs": 0,
+  "props": [
+    {
+      "name": "Props.noHyphen",
+      "function": "escapeStringRegexp"
+    },
+    {
+      "name": "Props.plainUnchanged",
+      "function": "escapeStringRegexp"
+    }
+  ],
+  "props_sha256": "3deefdc672c34714ad56b39231bf479a49b09db376219684055191dc8fbc7e98",
+  "reference_sha256": null,
+  "held_out_seed": 2026,
+  "port_sha256": "5ef0ae8e287979648c555be8e7e1bf2991ae343896c0ca75e7ba0f242466a998"
+}

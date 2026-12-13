@@ -86,6 +86,10 @@ def cmd_record(unit: Unit, *, count: int = 300, seed: int | None = None, inputs:
                from_tests: list[str] | None = None, allow_dropped: bool = False) -> int:
     seed = random.randrange(1 << 31) if seed is None else seed
     rng = random.Random(seed)
+    if from_tests and not unit.language.from_tests:
+        print(f"record: --from-tests watches Python test suites only. For {unit.language.label}, "
+              "pass the inputs your tests use with --inputs")
+        return 1
     driver = unit.driver()
     try:
         hello = driver.request({"op": "hello"})
@@ -158,8 +162,8 @@ def cmd_record(unit: Unit, *, count: int = 300, seed: int | None = None, inputs:
         "tool": __version__,
         "created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "seed": seed,
-        "python": hello["python"],
-        "implementation": hello["implementation"],
+        **({"python": hello["python"], "implementation": hello["implementation"]} if "python" in hello
+           else {"runtime": hello["runtime"]}),
         "module": hello["module"],
         "source_files": hello["files"],
         "signature": signature_hash(unit),
@@ -167,7 +171,7 @@ def cmd_record(unit: Unit, *, count: int = 300, seed: int | None = None, inputs:
     }
     recording.write(unit.recording_path, header, cases)
     print(f"record: {len(cases)} cases in {unit.recording_path.relative_to(unit.project)} "
-          f"(seed {seed}, Python {hello['python']})")
+          f"(seed {seed}, {recording.runtime_label(hello)})")
     for f in unit.functions:
         mine = [c for c in cases if c["fn"] == f["python"]]
         raised = Counter(c["outcome"]["raise"]["type"] for c in mine if "raise" in c["outcome"])
@@ -175,7 +179,7 @@ def cmd_record(unit: Unit, *, count: int = 300, seed: int | None = None, inputs:
         extra = f"; raised: {', '.join(f'{t} {n}' for t, n in raised.most_common())}" if raised else ""
         print(f"  {f['python']}: {len(mine)} ({', '.join(f'{k} {v}' for k, v in srcs.items())}){extra}")
         if raised and not f.get("raises"):
-            print(f"    note: the original raised, so the port must return Except PyExc "
+            print(f"    note: the original raised, so the port must return Except {unit.language.exception_type} "
                   f"{pytypes.lean_type(f['returns'])}: change its type in port/Port.lean")
     if dropped:
         print(f"  {len(dropped)} calls gave no answer and were left out (--allow-dropped)")

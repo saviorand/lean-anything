@@ -1,0 +1,14 @@
+{
+  "props": [
+    {
+      "name": "Props.raisesOnNul",
+      "function": "Shellwords.shellescape"
+    },
+    {
+      "name": "Props.neverEmpty",
+      "function": "Shellwords.shellescape"
+    }
+  ],
+  "props_sha256": "573581d0791c6cf574c1176a9f67573e76c00880fcc96f0e593e21204bf86642",
+  "props_frozen_at": "2026-12-13T08:54:51+00:00"
+}

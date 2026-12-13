@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "shellescape",
+  "language": "ruby",
+  "source": "shellwords.rb",
+  "import_root": ".",
+  "module": "shellwords.rb",
+  "functions": [
+    {
+      "python": "Shellwords.shellescape",
+      "lean": "Port.shellescape",
+      "params": [
+        {
+          "name": "str",
+          "lean_name": "str",
+          "type": {
+            "t": "str"
+          }
+        }
+      ],
+      "returns": {
+        "t": "str"
+      },
+      "raises": true,
+      "domain": {}
+    }
+  ],
+  "timeout": 10.0,
+  "compare": {
+    "messages": false
+  }
+}

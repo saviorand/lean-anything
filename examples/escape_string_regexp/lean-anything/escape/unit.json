@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "escape",
+  "language": "javascript",
+  "source": "escape_string_regexp.mjs",
+  "import_root": ".",
+  "module": "escape_string_regexp.mjs",
+  "functions": [
+    {
+      "python": "escapeStringRegexp",
+      "lean": "Port.escapeStringRegexp",
+      "params": [
+        {
+          "name": "string",
+          "lean_name": "string",
+          "type": {
+            "t": "str"
+          }
+        }
+      ],
+      "returns": {
+        "t": "str"
+      },
+      "raises": true,
+      "domain": {}
+    }
+  ],
+  "timeout": 10.0,
+  "compare": {
+    "messages": false
+  }
+}

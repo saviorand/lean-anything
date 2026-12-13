@@ -1,11 +1,12 @@
 ---
 name: lean-anything
-description: Port Python functions to Lean 4 with lean-anything, checked against the original on recorded and held-out inputs, then prove properties about the code that runs. Use when the user asks to port, rewrite or verify Python code in Lean, to prove something about a Python function, or mentions lean-anything, a unit under lean-anything/, or its gate.
+description: Port Python, JavaScript, TypeScript, Ruby or Go functions to Lean 4 with lean-anything, checked against the original on recorded and held-out inputs, then prove properties about the code that runs. Use when the user asks to port, rewrite or verify code from one of those languages in Lean, to prove something about one of its functions, or mentions lean-anything, a unit under lean-anything/, or its gate.
 ---
 
 # lean-anything
 
-lean-anything ports Python functions to Lean one unit at a time. The original stays the oracle:
+lean-anything ports Python, JavaScript, TypeScript, Ruby and Go functions to Lean one unit at a
+time. The original stays the oracle:
 every step is checked against what it does. Then you prove properties about the Lean function that
 actually runs. `lean-anything gate UNIT` is the definition of done.
 
@@ -13,16 +14,18 @@ Run every command from the user's project folder (the one that has, or will have
 If `lean-anything` is not on the PATH, install it with
 `uv tool install git+https://github.com/saviorand/lean-anything`, or run `bin/lean-anything` from a
 checkout of the repository (it needs only Python 3.10 or later). `lean-anything doctor` checks Lean and
-Python. The Lean toolchain is pinned (`leanprover/lean4:v4.34.1`), without Mathlib.
+the runtimes of the languages (Python, Node, Ruby, Go). The Lean toolchain is pinned (`leanprover/lean4:v4.34.1`), without Mathlib.
 
 ## The loop
 
-1. `lean-anything analyze FILE`: which functions can be ported and which stay in Python. Port only
-   the "ready" ones; for "needs types", pass `--types` to bridge. Do not port what "stays in
-   Python" (I/O, printing, generators, classes).
+1. For Python, `lean-anything analyze FILE`: which functions can be ported and which stay in
+   Python. Port only the "ready" ones; for "needs types", pass `--types` to bridge. Do not port
+   what "stays in Python" (I/O, printing, generators, classes). Other languages have no `analyze`:
+   pick functions that take and return plain values and do no I/O.
 2. `lean-anything bridge FILE FN... [--name UNIT] [--types "f(a: int) -> str"]`: makes
    `lean-anything/UNIT/` with `port/Port.lean` holding a stub per function.
-3. `lean-anything record UNIT [--count N] [--from-tests -- -m pytest -q tests]`: runs the original
+3. `lean-anything record UNIT [--count N] [--from-tests -- -m pytest -q tests]` (`--from-tests` is
+   for Python only): runs the original
    and saves what each call does. If the original is slow on large inputs, set a `domain` in
    unit.json first (docs/units.md).
 4. Write the port in `port/Port.lean`, from the original's source. Then `lean-anything diff UNIT`
@@ -37,8 +40,8 @@ Python. The Lean toolchain is pinned (`leanprover/lean4:v4.34.1`), without Mathl
    as `port/Reference.lean`. Rewrite `Port.lean`, then prove `Port.f xs = Reference.f xs` for each
    function in Proofs.lean (add `import Reference` there). Proving the properties about the
    reference and rewriting with the equality carries them over.
-9. `lean-anything enable UNIT` switches the Python callers to the port; `disable UNIT` switches
-   back. Ask the user before enabling: it edits their source file.
+9. Python only: `lean-anything enable UNIT` switches the callers to the port; `disable UNIT`
+   switches back. Ask the user before enabling: it edits their source file.
 
 ## Rules
 
@@ -82,6 +85,26 @@ Write the port so it gives the original's results, including its edge cases:
   only if unit.json says so.
 - `dict` is `PyDict K V`, a list of pairs in insertion order.
 
+## Other languages in Lean
+
+Ports of other languages throw `Exc` (the same structure as `PyExc`) with the original's exception
+type. `docs/units.md` has each language's type mapping.
+
+- **JavaScript, TypeScript**: types come from TypeScript annotations, or `--types` for `.js`. A
+  `number` is a `Float`; with `--types ... int` it is an `Int` within ±(2^53 − 1). `s.length` and
+  indexing count UTF-16 code units, not code points: they differ from `String.length` outside the
+  Basic Multilingual Plane. `throw new RangeError(m)` is `throw { type := "RangeError", message := m }`.
+- **Ruby**: always `--types`; a method of a module is named `Module.method`. Integers are
+  unbounded like `Int`; `Integer#/` and `%` floor, so use `Int.fdiv` and `Int.fmod`.
+- **Go**: types come from the code. `int` is `Int64`, `uint32` is `UInt32` and so on, and Lean's
+  arithmetic on them wraps around as Go's does; keep the same types in the port. `/` and `%`
+  truncate toward zero, which Lean's `Int64` and `Int32` division also does. Go panics on division by
+  zero where Lean returns 0: check the divisor and throw `panic`. A function returning
+  `(T, error)` throws: `errors.New("x")` and `fmt.Errorf` are type `error`, and messages are
+  compared. A panic is type `panic`. Proofs about fixed-width integers move to `Nat` with
+  `UInt32.lt_iff_toNat_lt`, `UInt32.toNat_and` and the like, or use `bv_decide`
+  (`import Std.Tactic.BVDecide`).
+
 ## Proofs without Mathlib
 
 - `split_ifs` is Mathlib; in core use `repeat' split` then `all_goals simp_all`, or `by_cases h : c`
@@ -104,8 +127,8 @@ first differences and a `fix:` line. `docs/gate.md` explains every check. Common
 - `props-proved: no theorem states …`: the theorem is missing, or is about another function, or
   its statement differs from the one printed.
 - `literals`: a recorded result is spelled in the port. Compute it.
-- `recording`: the original's source or Python version changed. Record again; the user decides on
-  `--recording-changed`.
+- `recording`: the original's source or the language's version changed. Record again; the user
+  decides on `--recording-changed`.
 
 When you report to the user, quote the gate's first line and say which checks failed, or that it
 passed.
