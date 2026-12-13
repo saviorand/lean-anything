@@ -7,7 +7,6 @@
     Port functions to Lean from Python, JavaScript, TypeScript, Ruby or Go, and prove things about them
     <br/>
 
-   ![Python and Lean][language-shield]
    [![MIT License][license-shield]][license-url]
    [![Contributors Welcome][contributors-shield]][contributors-url]
 
@@ -185,7 +184,6 @@ ruby/shellwords (Ruby license or BSD-2-Clause) and Go (BSD-3-Clause); each file 
   kernel
 
 <!-- MARKDOWN LINKS & IMAGES -->
-[language-shield]: https://img.shields.io/badge/language-python%20%2B%20lean4-blueviolet
 [license-shield]: https://img.shields.io/github/license/saviorand/lean-anything?logo=github
 [license-url]: https://github.com/saviorand/lean-anything/blob/main/LICENSE
 [contributors-shield]: https://img.shields.io/badge/contributors-welcome!-blue
